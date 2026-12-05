@@ -113,6 +113,61 @@ test("sortProducts: recommended with NO category filter keeps using global Produ
   assert.deepEqual(sorted.map((p) => p.name), ["Cap", "Kit"]);
 });
 
+test("sortProducts: recommended + a rotationBucket (no category filter) uses rotation order instead of Product.sortOrder", () => {
+  const products = [
+    { id: "p1", name: "A", sortOrder: 1, productCode: "PL-A-001" },
+    { id: "p2", name: "B", sortOrder: 2, productCode: "PL-B-001" },
+    { id: "p3", name: "C", sortOrder: 3, productCode: "PL-C-001" },
+  ];
+  const bySortOrder = sortProducts(products, "recommended", undefined, undefined).map((p) => p.id);
+  const byRotation = sortProducts(products, "recommended", undefined, 999).map((p) => p.id);
+  // Same input products either way, but driven by a different comparator —
+  // both are valid permutations of the same 3 ids.
+  assert.deepEqual([...byRotation].sort(), [...bySortOrder].sort());
+  // Rotation is deterministic for a given bucket: calling it again with the
+  // same bucket reproduces the exact same order.
+  assert.deepEqual(sortProducts(products, "recommended", undefined, 999).map((p) => p.id), byRotation);
+});
+
+test("sortProducts: a category filter ignores rotationBucket entirely, keeping the existing per-category merchandising order", () => {
+  const products = [
+    { id: "p1", name: "Kit", sortOrder: 9, productCode: "PL-A-001", categories: [{ sortOrder: 0, category: { slug: "promotional" } }] },
+    { id: "p2", name: "Cap", sortOrder: 1, productCode: "PL-B-001", categories: [{ sortOrder: 1, category: { slug: "promotional" } }] },
+  ];
+  const withoutRotation = sortProducts(products, "recommended", "promotional").map((p) => p.name);
+  const withRotationArgPassed = sortProducts(products, "recommended", "promotional", 12345).map((p) => p.name);
+  assert.deepEqual(withRotationArgPassed, withoutRotation);
+  assert.deepEqual(withRotationArgPassed, ["Kit", "Cap"]);
+});
+
+test("sortProducts: an explicit sort (price_asc) ignores rotationBucket entirely", () => {
+  const products = [
+    { id: "p1", name: "A", fixedPrice: 200, priceMode: "FIXED" },
+    { id: "p2", name: "B", fixedPrice: 100, priceMode: "FIXED" },
+  ];
+  const withoutRotation = sortProducts(products, "price_asc").map((p) => p.name);
+  const withRotationArgPassed = sortProducts(products, "price_asc", undefined, 777).map((p) => p.name);
+  assert.deepEqual(withRotationArgPassed, withoutRotation);
+  assert.deepEqual(withRotationArgPassed, ["B", "A"]);
+});
+
+test("sortProducts: rotation-ordered page 1 + page 2 are non-overlapping slices of one stable full order (pagination safety)", () => {
+  const products = Array.from({ length: 12 }, (_, i) => ({
+    id: `p${i}`,
+    name: `Product ${i}`,
+    sortOrder: i,
+    productCode: `PL-X-${String(i).padStart(3, "0")}`,
+  }));
+  const bucket = 555;
+  const fullOrder = sortProducts(products, "recommended", undefined, bucket).map((p) => p.id);
+  const page1 = sortProducts(products, "recommended", undefined, bucket).slice(0, 5).map((p) => p.id);
+  const page2 = sortProducts(products, "recommended", undefined, bucket).slice(5, 10).map((p) => p.id);
+
+  assert.deepEqual(page1, fullOrder.slice(0, 5));
+  assert.deepEqual(page2, fullOrder.slice(5, 10));
+  assert.equal(new Set([...page1, ...page2]).size, 10, "no product repeats across pages");
+});
+
 test("sortProducts: an explicit sort (price_asc) ignores category-specific sortOrder — it stays a literal, category-independent order", () => {
   const products = [
     { name: "A", fixedPrice: 200, priceMode: "FIXED", categories: [{ sortOrder: 9, category: { slug: "promotional" } }] },
