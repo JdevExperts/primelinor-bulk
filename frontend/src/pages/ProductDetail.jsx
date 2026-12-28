@@ -9,7 +9,9 @@ import SizeGuideModal from "../components/product/SizeGuideModal";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
 import ProductCard from "../components/ui/ProductCard";
+import WhatsAppDialog from "../components/common/WhatsAppDialog";
 import Seo from "../components/layout/Seo";
+import { categoryPath } from "../content";
 import { formatInr, pluralUnit, quoteForQuantity } from "../utils/pricing";
 import { getColorMeta, getPlacementLabel, visibleQuickQuantities } from "../utils/productDetail";
 import { track } from "../analytics/track";
@@ -37,12 +39,9 @@ function dedupeSpecifications(specifications) {
 }
 
 function ProductNotFound() {
-  useEffect(() => {
-    document.title = "Product not found — PrimeLinor";
-  }, []);
-
   return (
     <main id="main" className={styles.page}>
+      <Seo title="Product not found | PrimeLinor" noindex />
       <div className={`container ${styles.missing}`}>
         <p className="eyebrow">Products</p>
         <h1 className={styles.title}>Product not found</h1>
@@ -70,12 +69,9 @@ function ProductLoading() {
 }
 
 function ProductLoadError({ message, onRetry }) {
-  useEffect(() => {
-    document.title = "Couldn't load product — PrimeLinor";
-  }, []);
-
   return (
     <main id="main" className={styles.page}>
+      <Seo title="Couldn't load product | PrimeLinor" />
       <div className={`container ${styles.missing}`}>
         <p className="eyebrow">Products</p>
         <h1 className={styles.title}>Couldn&rsquo;t load this product</h1>
@@ -102,6 +98,7 @@ function ProductDetailView({ product }) {
   const [moqHint, setMoqHint] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [sizeOpen, setSizeOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
 
   useEffect(() => {
     if (!product?.id) return;
@@ -112,7 +109,7 @@ function ProductDetailView({ product }) {
     });
   }, [product?.id, product?.productCode, product?.categoryId]);
 
-  const color = getColorMeta(colorId);
+  const color = getColorMeta(colorId, product.colorMeta);
   const quote = quoteForQuantity(product, quantity);
   const hasSizes = product.variantType === "size" && product.variants.length > 0;
   const availableSizeLabels = hasSizes ? product.variants.map((item) => item.label) : [];
@@ -120,7 +117,7 @@ function ProductDetailView({ product }) {
   const chips = visibleQuickQuantities(product.moq);
   const unitWord = pluralUnit(product.unit, quantity);
 
-  const seoTitle = product.seoTitle || `${product.name} — PrimeLinor`;
+  const seoTitle = product.seoTitle || `${product.name} in Bulk | PrimeLinor`;
   const seoDescription =
     product.seoDescription || product.description || product.longSpec || undefined;
 
@@ -156,7 +153,7 @@ function ProductDetailView({ product }) {
               <Link to="/products">Products</Link>
             </li>
             <li className={styles.crumbCat}>
-              <Link to="/products" state={{ category: product.category }}>
+              <Link to={categoryPath(product.category)}>
                 {product.categoryLabel}
               </Link>
             </li>
@@ -199,6 +196,32 @@ function ProductDetailView({ product }) {
               )}
               <p className={styles.moq}>MOQ {product.moq}</p>
             </div>
+            {product.tiers?.length > 1 ? (
+              <table className={styles.tiers}>
+                <caption className="visually-hidden">Price by quantity</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Price per {product.unit}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {product.tiers.map((tier) => (
+                    <tr
+                      key={tier.from}
+                      className={
+                        quantity >= tier.from && (tier.to == null || quantity <= tier.to)
+                          ? styles.tierOn
+                          : undefined
+                      }
+                    >
+                      <td>{tier.to == null ? `${tier.from}+` : `${tier.from}–${tier.to}`}</td>
+                      <td>{formatInr(tier.price)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : null}
             <p className={styles.disclaimer}>
               Estimated price based on selected quantity and configuration.
               Final quotation will be confirmed by our team.
@@ -211,7 +234,7 @@ function ProductDetailView({ product }) {
                 </legend>
                 <div className={styles.swatches}>
                   {colors.map((id) => {
-                    const swatch = getColorMeta(id);
+                    const swatch = getColorMeta(id, product.colorMeta);
                     const selected = id === colorId;
                     return (
                       <button
@@ -340,7 +363,7 @@ function ProductDetailView({ product }) {
 
             <ul className={styles.trust}>
               <li>Flexible quantities</li>
-              <li>Logo preview before confirmation</li>
+              <li>Artwork approved by you first</li>
               <li>PAN India supply</li>
             </ul>
 
@@ -372,7 +395,7 @@ function ProductDetailView({ product }) {
               >
                 Request a Quote
               </Button>
-              <button type="button" className={styles.chat}>
+              <button type="button" className={styles.chat} onClick={() => setChatOpen(true)}>
                 <Icon name="chat" size={16} />
                 Chat with Product Expert
               </button>
@@ -406,10 +429,9 @@ function ProductDetailView({ product }) {
               Customize this product
             </h2>
             <p className={styles.copy}>
-              Upload your logo, choose a placement, preview branding, then
-              request a quotation. You do not need to pick a printing method —
-              our team will recommend the right option for your artwork and
-              quantity.
+              Send your logo and preferred position with your quote request.
+              You don&rsquo;t need to pick a printing method. We&rsquo;ll
+              recommend one for your artwork and quantity.
             </p>
             {product.placements.length > 0 ? (
               <ul className={styles.placements} aria-label="Available placements">
@@ -433,7 +455,10 @@ function ProductDetailView({ product }) {
                 Try Your Logo
               </Button>
             ) : (
-              <p className={styles.copy}>Logo preview coming soon for this product.</p>
+              <p className={styles.copy}>
+                Compare <Link to="/printing-methods">printing methods</Link> or read our{" "}
+                <Link to="/artwork-guidelines">artwork guidelines</Link>.
+              </p>
             )}
           </div>
         </section>
@@ -545,6 +570,13 @@ function ProductDetailView({ product }) {
             ],
           })
         }
+      />
+      <WhatsAppDialog
+        open={chatOpen}
+        onClose={() => setChatOpen(false)}
+        message={`Hi PrimeLinor, I have a question about ${product.name}${
+          product.productCode ? ` (${product.productCode})` : ""
+        }.`}
       />
       <SizeGuideModal
         open={sizeOpen}

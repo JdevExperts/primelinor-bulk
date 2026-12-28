@@ -14,6 +14,7 @@ export default function FilterDrawer({
   resultCount,
   onApply,
   categories,
+  colors,
 }) {
   const panelRef = useFocusTrap(open, onClose);
 
@@ -55,6 +56,7 @@ export default function FilterDrawer({
             onCustomizable={onCustomizable}
             idPrefix="drawer-filter"
             categories={categories}
+            colors={colors}
           />
         </div>
 

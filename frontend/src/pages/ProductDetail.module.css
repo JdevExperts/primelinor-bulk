@@ -514,3 +514,34 @@
     font-size: 1.5rem;
   }
 }
+
+.tiers {
+  width: 100%;
+  margin-block: var(--space-16);
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.tiers th,
+.tiers td {
+  padding: var(--space-8) var(--space-12);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tiers th {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.tierOn {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-strong);
+  background-color: var(--color-navy-light);
+}
+
+.copy a {
+  color: var(--color-text-strong);
+  text-decoration: underline;
+}

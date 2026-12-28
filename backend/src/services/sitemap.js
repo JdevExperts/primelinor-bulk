@@ -12,6 +12,8 @@
  * product/solution.
  */
 const prisma = require("../lib/prisma");
+const { logSafeError } = require("../utils/safeLog");
+const { loadTemplate } = require("./pageRenderer");
 
 const PUBLIC_APP_URL = (process.env.PUBLIC_APP_URL || "http://localhost:5187").replace(/\/+$/, "");
 
@@ -42,14 +44,32 @@ function urlEntry(path, { changefreq, priority, lastmod } = {}) {
   return parts.join("\n");
 }
 
+/** Category and guide pages from the deployed frontend build; none if it isn't configured. */
+async function contentRoutes() {
+  const distDir = process.env.FRONTEND_DIST_DIR?.trim();
+  if (!distDir) return [];
+  try {
+    const { content } = await loadTemplate(distDir);
+    return [
+      ...content.categories.map((page) => ({ path: page.path, changefreq: "weekly", priority: "0.9" })),
+      ...content.guides.map((page) => ({ path: page.path, changefreq: "monthly", priority: "0.6" })),
+    ];
+  } catch (err) {
+    // Products and solutions must still be listed if the build can't be read.
+    logSafeError(err, { label: "sitemap-content" });
+    return [];
+  }
+}
+
 async function buildSitemapXml() {
-  const [products, solutions] = await Promise.all([
+  const [pages, products, solutions] = await Promise.all([
+    contentRoutes(),
     prisma.product.findMany({ where: { active: true }, select: { slug: true, updatedAt: true } }),
     prisma.solution.findMany({ where: { active: true }, select: { slug: true, updatedAt: true } }),
   ]);
 
   const entries = [
-    ...STATIC_ROUTES.map((r) => urlEntry(r.path, r)),
+    ...[...STATIC_ROUTES, ...pages].map((r) => urlEntry(r.path, r)),
     ...products.map((p) =>
       urlEntry(`/products/${p.slug}`, { changefreq: "weekly", priority: "0.7", lastmod: p.updatedAt }),
     ),

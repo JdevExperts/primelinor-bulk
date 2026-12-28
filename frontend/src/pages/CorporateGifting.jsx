@@ -83,10 +83,7 @@ export default function CorporateGifting() {
 
   return (
     <main id="main">
-      <Seo
-        title="Corporate Gifting — Employee Welcome Kits & Client Gifts | PrimeLinor"
-        description="Curated corporate gifting for employee welcome kits, festival gifting and client gifts — build a kit or request a quote for your team."
-      />
+      <Seo />
       <GiftingHero onRequestQuote={openKitQuote} resolverContext={resolverContext} />
       <GiftingUseCases resolverContext={resolverContext} />
       <GiftCollections onRequestQuote={openQuote} productsBySlug={productsBySlug} />

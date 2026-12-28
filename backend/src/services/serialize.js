@@ -106,7 +106,11 @@ function serializeProductSummary(product) {
     // just whether it's flagged for eventual configuration (Phase 6A.1
     // §7/§18/§20) — see services/studioReadiness.js.
     studioReady: isStudioReady(product),
-    colors: (product.colors || []).map(serializeColorRef),
+    colors: (product.colors || [])
+      // A colour staff deactivated must disappear from every product, even
+      // where the product's own colour row is still active.
+      .filter((pc) => pc.color?.active !== false)
+      .map(serializeColorRef),
     sortOrder: product.sortOrder,
     createdAt: product.createdAt,
   };

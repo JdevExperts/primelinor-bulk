@@ -27,164 +27,117 @@ export const primaryNav = [
   { id: "products", label: "Products", href: "/products", hasMegaMenu: true },
   { id: "solutions", label: "Solutions", href: "/solutions" },
   { id: "gifting", label: "Corporate Gifting", href: "/corporate-gifting" },
-  { id: "try-logo", label: "Try Your Logo", href: "/products" },
   { id: "about", label: "About", href: "/about" },
 ];
 
+/** `category` is a real backend category slug; `href` is any other page. */
 export const productsMegaMenu = [
   {
     id: "apparel",
     title: "Apparel",
     items: [
-      "T-Shirts",
-      "Polo T-Shirts",
-      "Hoodies & Sweatshirts",
-      "Corporate Shirts",
-      "Uniforms",
-      "Caps",
+      { label: "T-Shirts", category: "tshirts" },
+      { label: "Polo T-Shirts", category: "polo" },
+      { label: "Hoodies & Sweatshirts", category: "hoodies" },
+      { label: "Uniforms", category: "uniforms" },
+      { label: "Caps", category: "caps" },
+      { label: "All Apparel", category: "apparel" },
     ],
   },
   {
     id: "drinkware-bags",
     title: "Drinkware & Bags",
     items: [
-      "Bottles",
-      "Mugs & Tumblers",
-      "Tote Bags",
-      "Laptop Bags",
-      "Backpacks",
+      { label: "Bottles", category: "bottles" },
+      { label: "Tumblers & Sippers", category: "tumblers" },
+      { label: "Mugs", category: "mugs" },
+      { label: "Bags & Backpacks", category: "bags" },
+      { label: "Tote Bags", category: "tote-bags" },
     ],
   },
   {
     id: "stationery",
-    title: "Stationery",
-    items: ["Notebooks & Diaries", "Pens", "Desk Accessories", "Planners"],
+    title: "Stationery & Print",
+    items: [
+      { label: "Notebooks & Diaries", category: "notebooks" },
+      { label: "Pens", category: "pens" },
+      { label: "Calendars", category: "calendars" },
+      { label: "Visiting Cards", category: "visiting-cards" },
+    ],
   },
   {
     id: "gifting",
     title: "Gifting & Kits",
     items: [
-      "Corporate Gifts",
-      "Employee Welcome Kits",
-      "Festival Gifting",
-      "Conference Kits",
+      { label: "Gift & Welcome Kits", category: "kits" },
+      { label: "Promotional Products", category: "promotional" },
+      { label: "Corporate Gifting", href: "/corporate-gifting" },
+      { label: "Build Your Kit", href: "/corporate-gifting#build-kit" },
     ],
   },
 ];
-
-export const listingMegaCategory = {
-  "T-Shirts": "tshirts",
-  "Polo T-Shirts": "polo",
-  "Hoodies & Sweatshirts": "hoodies",
-  "Corporate Shirts": "polo",
-  Uniforms: "tshirts",
-  Caps: "caps",
-  Bottles: "bottles",
-  "Mugs & Tumblers": "bottles",
-  "Tote Bags": "bags",
-  "Laptop Bags": "bags",
-  Backpacks: "bags",
-  "Notebooks & Diaries": "notebooks",
-  Pens: "pens",
-  "Desk Accessories": "promotional",
-  Planners: "notebooks",
-  "Corporate Gifts": "gifts",
-  "Employee Welcome Kits": "kits",
-  "Festival Gifting": "gifts",
-  "Conference Kits": "kits",
-};
 
 /* ------------------------------------------------------------------ */
 /* Footer                                                              */
 /* ------------------------------------------------------------------ */
 
+/** Every footer link must have a real destination: `category` (backend slug) or `href`. */
 export const footerColumns = [
   {
     id: "products",
     title: "Products",
     links: [
-      "T-Shirts",
-      "Polo T-Shirts",
-      "Hoodies",
-      "Bags",
-      "Bottles & Drinkware",
-      "Notebooks & Diaries",
-      "Promotional Products",
+      { label: "Custom T-Shirts", category: "tshirts" },
+      { label: "Polo T-Shirts", category: "polo" },
+      { label: "Hoodies & Sweatshirts", category: "hoodies" },
+      { label: "Uniforms", category: "uniforms" },
+      { label: "Bags & Backpacks", category: "bags" },
+      { label: "Water Bottles", category: "bottles" },
+      { label: "Notebooks & Diaries", category: "notebooks" },
+      { label: "Promotional Products", category: "promotional" },
     ],
   },
   {
     id: "solutions",
     title: "Solutions",
     links: [
-      "Corporate Teams",
-      "Startups",
-      "Events",
-      "Schools & Colleges",
-      "Marketing Campaigns",
-      "Employee Gifting",
+      { label: "Corporate Teams", href: "/solutions/corporate-teams" },
+      { label: "Startups", href: "/solutions/startups" },
+      { label: "Events", href: "/solutions/events-conferences" },
+      { label: "Schools & Colleges", href: "/solutions/schools-colleges" },
+      { label: "Marketing Campaigns", href: "/solutions/marketing-campaigns" },
+      { label: "Employee Gifting", href: "/solutions/employee-gifting" },
     ],
   },
   {
     id: "gifting",
     title: "Corporate Gifting",
     links: [
-      "Employee Welcome Kits",
-      "Festival Gifting",
-      "Conference Kits",
-      "Client Gifts",
-      "Build Your Kit",
+      { label: "Gift & Welcome Kits", category: "kits" },
+      { label: "Corporate Gifting", href: "/corporate-gifting" },
+      { label: "Build Your Kit", href: "/corporate-gifting#build-kit" },
     ],
   },
   {
     id: "resources",
     title: "Resources",
     links: [
-      "Try Your Logo",
-      "How It Works",
-      "Sizing & Specifications",
-      "Artwork Guidelines",
-      "Delivery Timelines",
+      { label: "Printing Methods", href: "/printing-methods" },
+      { label: "Artwork Guidelines", href: "/artwork-guidelines" },
+      { label: "How It Works", href: "/about#how-it-works" },
+      { label: "Delivery Timelines", href: "/shipping-policy" },
     ],
   },
   {
     id: "company",
     title: "Company",
-    links: ["About PrimeLinor", "Our Process", "Quality", "Careers", "Contact"],
+    links: [
+      { label: "About PrimeLinor", href: "/about" },
+      { label: "T-Shirt Printing in Noida", href: "/t-shirt-printing-noida" },
+      { label: "Contact", href: "/contact" },
+    ],
   },
 ];
-
-/**
- * Real destinations for footer links, keyed by the visible label. A label
- * missing from this map stays a dead "#top" placeholder in Footer.jsx —
- * intentional: only link labels with a real page behind them are wired.
- */
-export const footerLinkRoutes = {
-  "T-Shirts": "/products",
-  "Polo T-Shirts": "/products",
-  Hoodies: "/products",
-  Bags: "/products",
-  "Bottles & Drinkware": "/products",
-  "Notebooks & Diaries": "/products",
-  "Promotional Products": "/products",
-
-  "Corporate Teams": "/solutions/corporate-teams",
-  Startups: "/solutions/startups",
-  Events: "/solutions/events-conferences",
-  "Schools & Colleges": "/solutions/schools-colleges",
-  "Marketing Campaigns": "/solutions/marketing-campaigns",
-  "Employee Gifting": "/solutions/employee-gifting",
-
-  "Employee Welcome Kits": "/corporate-gifting",
-  "Festival Gifting": "/corporate-gifting",
-  "Conference Kits": "/corporate-gifting",
-  "Client Gifts": "/corporate-gifting",
-  "Build Your Kit": { pathname: "/corporate-gifting", hash: "#build-kit" },
-
-  "Try Your Logo": "/products",
-
-  "About PrimeLinor": "/about",
-  Contact: "/contact",
-};
 
 export const footerPolicies = [
   { label: "Privacy Policy", to: "/privacy-policy" },
@@ -232,7 +185,7 @@ export const businessConfig = {
   phoneDisplay: "+91 9599122214",
   phoneE164: "+919599122214",
   whatsappNumber: "919599122214",
-  addressLines: ["2nd Floor, C-107, C Block", "Sector 10, Noida, Uttar Pradesh 201301, India"],
+  addressLines: ["D-128, 2nd Floor, Sector 10", "Noida, Uttar Pradesh 201301, India"],
   websiteUrl: "https://primelinorbulk.com",
   // Kept as its own literal (matching homeData.js's `trust.rating.url`)
   // rather than importing homeData here — that cross-module import pulled

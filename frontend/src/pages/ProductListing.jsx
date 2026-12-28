@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { getCategories, getProducts } from "../api/catalog";
 import CategoryStrip from "../components/catalogue/CategoryStrip";
 import FilterDrawer from "../components/catalogue/FilterDrawer";
 import FilterSidebar from "../components/catalogue/FilterSidebar";
+import WhatsAppDialog from "../components/common/WhatsAppDialog";
+import CategoryContent from "../components/content/CategoryContent";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
 import ProductCard from "../components/ui/ProductCard";
@@ -20,6 +22,7 @@ import {
 } from "../utils/filterProducts";
 import { useMediaQuery } from "../utils/useMediaQuery";
 import Seo from "../components/layout/Seo";
+import { getCategoryPage } from "../content";
 import { track } from "../analytics/track";
 import styles from "./ProductListing.module.css";
 
@@ -47,52 +50,43 @@ function flattenToLeafCategoryOptions(categories) {
   return [ALL_PRODUCTS_OPTION, ...leaves];
 }
 
-function applyLocationState(state, setQuery, setFilters) {
-  if (!state) return;
-
-  if (typeof state.q === "string") setQuery(state.q);
-
-  if (state.category) {
-    setFilters({
-      ...EMPTY_FILTERS,
-      categories: [state.category],
-    });
-    if (typeof state.q !== "string") setQuery("");
-    return;
-  }
-
-  if (typeof state.q === "string") {
-    setFilters(EMPTY_FILTERS);
-  }
+function filtersForCategory(category) {
+  return category ? { ...EMPTY_FILTERS, categories: [category] } : EMPTY_FILTERS;
 }
 
-export default function ProductListing() {
-  const location = useLocation();
+/**
+ * `/products`, and every category landing page: `categoryPage` (from
+ * content/seo.json) fixes the category and swaps in that page's own heading,
+ * intro, guide and FAQs. Search and category arrive in the URL so any
+ * filtered view can be shared.
+ */
+export default function ProductListing({ categoryPage = null }) {
+  const fixedCategory = categoryPage?.slug || null;
+  const [searchParams] = useSearchParams();
+  const urlQuery = searchParams.get("q") || "";
+  const urlCategory = categoryPage ? "" : searchParams.get("category") || "";
+  const urlKey = `${urlQuery}::${urlCategory}`;
   const isDesktop = useMediaQuery(DESKTOP_MQ);
   const resultsRef = useRef(null);
 
-  const [navKey, setNavKey] = useState(location.key);
-  const [query, setQuery] = useState(() =>
-    typeof location.state?.q === "string" ? location.state.q : "",
-  );
+  const [appliedUrlKey, setAppliedUrlKey] = useState(urlKey);
+  const [query, setQuery] = useState(urlQuery);
   const [sort, setSort] = useState("recommended");
-  const [filters, setFilters] = useState(() =>
-    location.state?.category
-      ? { ...EMPTY_FILTERS, categories: [location.state.category] }
-      : EMPTY_FILTERS,
-  );
+  const [filters, setFilters] = useState(() => filtersForCategory(urlCategory));
   const [page, setPage] = useState(1);
   const [pageSignature, setPageSignature] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
 
   const [products, setProducts] = useState([]);
   const [loadStatus, setLoadStatus] = useState("loading");
   const [loadError, setLoadError] = useState(null);
   const [categoryOptions, setCategoryOptions] = useState([ALL_PRODUCTS_OPTION]);
 
-  if (location.key !== navKey) {
-    setNavKey(location.key);
-    applyLocationState(location.state, setQuery, setFilters);
+  if (urlKey !== appliedUrlKey) {
+    setAppliedUrlKey(urlKey);
+    setQuery(urlQuery);
+    setFilters(filtersForCategory(urlCategory));
   }
 
   if (isDesktop && drawerOpen) {
@@ -106,7 +100,7 @@ export default function ProductListing() {
   // to reasonably fetch in one page load (see completion report).
   useEffect(() => {
     let cancelled = false;
-    getProducts({ limit: 100 })
+    getProducts({ limit: 100, category: fixedCategory || undefined })
       .then(({ products: fetched }) => {
         if (cancelled) return;
         setProducts(fetched);
@@ -120,7 +114,7 @@ export default function ProductListing() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [fixedCategory]);
 
   useEffect(() => {
     let cancelled = false;
@@ -136,7 +130,7 @@ export default function ProductListing() {
 
   const retryLoad = () => {
     setLoadStatus("loading");
-    getProducts({ limit: 100 })
+    getProducts({ limit: 100, category: fixedCategory || undefined })
       .then(({ products: fetched }) => {
         setProducts(fetched);
         setLoadStatus("ready");
@@ -147,9 +141,15 @@ export default function ProductListing() {
       });
   };
 
+  const activeCategories = fixedCategory ? [fixedCategory] : filters.categories;
   const filtered = useMemo(
-    () => sortProducts(filterProducts(products, filters, query), sort, filters.categories),
-    [products, filters, query, sort],
+    () => sortProducts(filterProducts(products, filters, query), sort, activeCategories),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- activeCategories derives from the listed deps
+    [products, filters, query, sort, fixedCategory],
+  );
+  const colors = useMemo(
+    () => Object.assign({}, ...products.map((product) => product.colorMeta || {})),
+    [products],
   );
 
   const total = filtered.length;
@@ -166,7 +166,7 @@ export default function ProductListing() {
   }, [query, total]);
 
   // Category browse (§6) — when exactly one category filter is active.
-  const singleCategory = filters.categories.length === 1 ? filters.categories[0] : null;
+  const singleCategory = activeCategories.length === 1 ? activeCategories[0] : null;
   useEffect(() => {
     if (!singleCategory || singleCategory === "all") return;
     track("CATEGORY_VIEW", { categoryId: singleCategory });
@@ -183,7 +183,7 @@ export default function ProductListing() {
     () => Object.fromEntries(categoryOptions.map((item) => [item.id, item.label])),
     [categoryOptions],
   );
-  const chips = getActiveFilterChips(filters, categoryLabelById);
+  const chips = getActiveFilterChips(filters, categoryLabelById, colors);
   const extraChips = Math.max(0, chips.length - CHIP_LIMIT);
   const visibleChips = extraChips > 0 ? chips.slice(0, CHIP_LIMIT) : chips;
   const filterCount = countActiveFilters(filters);
@@ -200,13 +200,6 @@ export default function ProductListing() {
     setFilters((current) => ({
       ...current,
       customizable: !current.customizable,
-    }));
-  };
-
-  const selectCategory = (id) => {
-    setFilters((current) => ({
-      ...current,
-      categories: id === "all" ? [] : [id],
     }));
   };
 
@@ -236,34 +229,42 @@ export default function ProductListing() {
     resultsRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
 
+  // An old or hand-typed ?category= link goes to that category's real page.
+  const landing = urlCategory ? getCategoryPage(urlCategory) : null;
+  if (landing) return <Navigate to={landing.path} replace />;
+
   return (
     <main id="main" className={styles.page}>
-      <Seo
-        title="All Products — Custom Apparel, Gifts & Promotional Products | PrimeLinor"
-        description="Browse PrimeLinor's full catalogue of custom apparel, corporate gifts, promotional products and kits. Filter by category, material and MOQ — request a quote for your quantity."
-      />
+      <Seo title={categoryPage?.title} description={categoryPage?.description} />
       <div className={`container ${styles.intro}`}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
           <ol className={styles.crumbs}>
             <li>
               <Link to="/">Home</Link>
             </li>
-            <li aria-current="page">Products</li>
+            {categoryPage ? (
+              <>
+                <li>
+                  <Link to="/products">Products</Link>
+                </li>
+                <li aria-current="page">{categoryPage.label}</li>
+              </>
+            ) : (
+              <li aria-current="page">Products</li>
+            )}
           </ol>
         </nav>
 
-        <p className="eyebrow">Products</p>
-        <h1 className={styles.title}>Custom Products for Your Brand</h1>
+        <h1 className={styles.title}>{categoryPage?.h1 || "Custom Printed Products for Bulk Orders"}</h1>
         <p className={styles.lede}>
-          Explore apparel, corporate gifts, promotional products and branded
-          business essentials.
+          {categoryPage?.intro ||
+            "T-shirts, uniforms, bags, bottles and gift kits, printed or embroidered with your logo."}
         </p>
       </div>
 
       <div className={`container ${styles.shell}`}>
         <CategoryStrip
-          selected={filters.categories}
-          onSelect={selectCategory}
+          selected={activeCategories}
           categories={categoryOptions}
         />
 
@@ -363,7 +364,8 @@ export default function ProductListing() {
                 onToggle={toggleFilter}
                 onCustomizable={toggleCustomizable}
                 idPrefix="desktop-filter"
-                categories={categoryOptions}
+                categories={fixedCategory ? [] : categoryOptions}
+                colors={colors}
               />
             </aside>
           ) : null}
@@ -403,7 +405,7 @@ export default function ProductListing() {
                   <Button variant="primary" size="md" onClick={clearAll}>
                     Clear Filters
                   </Button>
-                  <Button variant="secondary" size="md" type="button">
+                  <Button variant="secondary" size="md" onClick={() => setChatOpen(true)}>
                     Chat with Us
                   </Button>
                 </div>
@@ -496,8 +498,11 @@ export default function ProductListing() {
         onClear={clearFilters}
         resultCount={total}
         onApply={() => setDrawerOpen(false)}
-        categories={categoryOptions}
+        categories={fixedCategory ? [] : categoryOptions}
+        colors={colors}
       />
+      {categoryPage ? <CategoryContent page={categoryPage} /> : null}
+      <WhatsAppDialog open={chatOpen} onClose={() => setChatOpen(false)} />
     </main>
   );
 }

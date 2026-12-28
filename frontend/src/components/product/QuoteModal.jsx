@@ -96,7 +96,7 @@ export default function QuoteModal({
     }
   };
 
-  const color = colorId ? getColorMeta(colorId) : null;
+  const color = colorId ? getColorMeta(colorId, product?.colorMeta) : null;
   const priceLine = !quote
     ? null
     : quote.kind === "priced"

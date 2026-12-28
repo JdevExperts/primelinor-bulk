@@ -119,8 +119,9 @@ export function getCategoryLabel(categoryId) {
   return categoryLabelById[categoryId] || "Products";
 }
 
-export function getColorMeta(colorId) {
-  return productColors[colorId] || { label: colorId, hex: "#e3e6eb" };
+/** `colorMeta` is the product's own real colours (api/adapters.js); the static map only covers fixtures. */
+export function getColorMeta(colorId, colorMeta) {
+  return colorMeta?.[colorId] || productColors[colorId] || { label: colorId, hex: "#e3e6eb" };
 }
 
 export function getPlacementLabel(id) {

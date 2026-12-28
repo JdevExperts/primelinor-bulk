@@ -126,6 +126,7 @@ Highlights (see the file for defaults and comments):
 | `DATABASE_URL` | PostgreSQL connection string — required in every environment |
 | `FRONTEND_ORIGIN` | Comma-separated CORS allowlist |
 | `PUBLIC_APP_URL` | Canonical frontend origin — builds `/quote/:token` links and the sitemap |
+| `FRONTEND_DIST_DIR` | Folder of the built frontend that Nginx serves. Enables server-sent page content, link previews and real 404s |
 | `BACKEND_PUBLIC_URL` | This backend's own reachable base URL (local artwork preview links, dev only) |
 | `JWT_SECRET` | Signs the admin session cookie — required in production |
 | `ARTWORK_URL_SECRET` | Signs dev-only local artwork preview links (unused once S3 is configured) |
@@ -213,6 +214,9 @@ health probe here.
 
 ## Production Deployment Overview
 
+**Normal deploys:** on the server, run `./deployment.sh` in the project folder
+(`./deployment.sh rollback` to undo). The steps below explain what it does.
+
 See [`backend/DEPLOYMENT.md`](./backend/DEPLOYMENT.md) for the full
 pre-deploy checklist, required env vars, and the production
 seed/bootstrap plan. Summary:
@@ -235,71 +239,9 @@ path under the main domain.** `primelinorbulk.com` and
 location block; `api.primelinorbulk.com` is a fully separate server block
 that proxies its entire host to the backend.
 
-```nginx
-# ── API — its own subdomain, whole host proxied to the backend ─────────────
-server {
-    server_name api.primelinorbulk.com;
-
-    location / {
-        proxy_pass http://localhost:4001;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        client_max_body_size 20M;
-    }
-
-    listen 443 ssl; # managed by Certbot
-}
-
-# ── Main website — static SPA, no API location block ────────────────────────
-server {
-    server_name primelinorbulk.com www.primelinorbulk.com;
-
-    root /var/www/primelinorbulk;
-    index index.html;
-
-    location /assets/ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
-    }
-
-    # SPA fallback — required for client-side routing (React Router)
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-
-    # /admin is served from its own subdomain, not this one
-    location /admin {
-        return 301 https://admin.primelinorbulk.com$request_uri;
-    }
-
-    listen 443 ssl; # managed by Certbot
-}
-
-# ── Admin — same static root as the main site, different entry behavior ────
-server {
-    server_name admin.primelinorbulk.com;
-
-    root /var/www/primelinorbulk;
-    index index.html;
-
-    location = / {
-        return 301 /admin/login;
-    }
-
-    location /assets/ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
-    }
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-
-    listen 443 ssl; # managed by Certbot
-}
-```
+The live config is [`deploy/nginx-primelinorbulk.conf`](./deploy/nginx-primelinorbulk.conf).
+Public pages go through the backend (`/__render`) so each is sent with its own
+content and status; if the backend is down, Nginx serves `index.html` instead.
 
 This documents the actual live config for reference — no Nginx config is
 modified by this repository; the live host is managed directly.

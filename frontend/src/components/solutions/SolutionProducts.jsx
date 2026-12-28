@@ -3,6 +3,7 @@ import Button from "../ui/Button";
 import ProductCard from "../ui/ProductCard";
 import Section from "../ui/Section";
 import SectionHeader from "../ui/SectionHeader";
+import { categoryPath } from "../../content";
 import styles from "./SolutionProducts.module.css";
 
 /**
@@ -60,8 +61,7 @@ export default function SolutionProducts({ solution }) {
             {solution.recommendedCategories.map((category) => (
               <li key={category.id}>
                 <Link
-                  to="/products"
-                  state={{ category: category.id }}
+                  to={categoryPath(category.id)}
                   className={styles.categoryLink}
                 >
                   {category.label}

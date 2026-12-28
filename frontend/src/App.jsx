@@ -4,6 +4,7 @@ import SiteLayout from "./components/layout/SiteLayout";
 import Home from "./pages/Home";
 import ProductDetail from "./pages/ProductDetail";
 import ProductListing from "./pages/ProductListing";
+import { categoryPages, guides } from "./content";
 import NotFound from "./pages/NotFound";
 import RouteFallback from "./components/layout/RouteFallback";
 import { AdminAuthProvider } from "./admin/context/AdminAuthContext";
@@ -48,6 +49,7 @@ const SolutionEditor = lazy(() => import("./admin/pages/catalog/SolutionEditor")
 // Token-gated customer quotation page — its own lightweight branded shell,
 // never the customer SiteLayout (Header/Footer) or the admin shell (Phase
 // 4 §8).
+const Guide = lazy(() => import("./pages/Guide"));
 const CustomerQuote = lazy(() => import("./pages/CustomerQuote"));
 
 export default function App() {
@@ -58,6 +60,12 @@ export default function App() {
           <Route element={<SiteLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<ProductListing />} />
+            {categoryPages.map((page) => (
+              <Route key={page.slug} path={page.path} element={<ProductListing key={page.slug} categoryPage={page} />} />
+            ))}
+            {guides.map((guide) => (
+              <Route key={guide.id} path={guide.path} element={<Guide key={guide.id} guide={guide} />} />
+            ))}
             <Route path="/products/:id" element={<ProductDetail />} />
             <Route path="/customize/:productId" element={<CustomizationStudio />} />
             <Route path="/corporate-gifting" element={<CorporateGifting />} />

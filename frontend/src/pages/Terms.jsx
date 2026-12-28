@@ -6,7 +6,6 @@ export default function Terms() {
     <LegalPageLayout
       title="Terms & Conditions"
       lastUpdated="30 August 2026"
-      description="The terms governing use of primelinorbulk.com and enquiries, quotations and business transactions with PrimeLinor Bulk."
     >
       <p>
         These Terms &amp; Conditions govern the use of primelinorbulk.com and enquiries, quotations and business

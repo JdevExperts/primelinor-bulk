@@ -9,10 +9,10 @@ import styles from "./LegalPage.module.css";
  * SiteLayout (Header/Outlet/Footer already wrap every public route), so
  * this only needs to own the page's own content column.
  */
-export default function LegalPageLayout({ title, lastUpdated, description, children }) {
+export default function LegalPageLayout({ title, lastUpdated, children }) {
   return (
     <main id="main" className={styles.page}>
-      <Seo title={`${title} | PrimeLinor Bulk`} description={description} />
+      <Seo />
       <div className={`container ${styles.container}`}>
         <p className="eyebrow">PrimeLinor Bulk</p>
         <h1 className={styles.title}>{title}</h1>

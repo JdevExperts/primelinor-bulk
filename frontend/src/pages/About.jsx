@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import WhatsAppDialog from "../components/common/WhatsAppDialog";
+import { getCategories } from "../api/catalog";
 import { submitLead } from "../api/leads";
 import QuoteModal from "../components/product/QuoteModal";
 import Button from "../components/ui/Button";
@@ -21,13 +22,25 @@ import styles from "./About.module.css";
 export default function About() {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [waOpen, setWaOpen] = useState(false);
+  const [images, setImages] = useState({});
+
+  useEffect(() => {
+    let cancelled = false;
+    getCategories()
+      .then((list) => {
+        if (cancelled) return;
+        const all = list.flatMap((category) => [category, ...(category.children || [])]);
+        setImages(Object.fromEntries(all.map((category) => [category.slug, category.image?.url])));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <main id="main">
-      <Seo
-        title="About PrimeLinor — Custom Products for Your Brand"
-        description="PrimeLinor helps businesses create custom products with their own branding — apparel, corporate gifts, promotional products and curated kits, at quantities that suit the team."
-      />
+      <Seo />
       <section className={styles.hero} aria-labelledby="about-hero-title">
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
@@ -46,13 +59,12 @@ export default function About() {
             </div>
           </div>
           <div className={styles.heroVisual}>
-            <ProductVisual
-              art="kit"
-              color="#3c4a63"
-              ratio="1 / 1"
-              scale={0.92}
-              surface="tint"
-              alt="PrimeLinor branded product composition, photography placeholder"
+            <img
+              className={styles.heroPhoto}
+              src="/images/hero/hero-apparel-main.jpg"
+              alt="Navy and white custom T-shirts and polos with logo placement"
+              width="1796"
+              height="876"
             />
           </div>
         </div>
@@ -72,6 +84,7 @@ export default function About() {
                   <ProductVisual
                     art={item.art}
                     color={item.color}
+                    src={images[item.category]}
                     ratio="4 / 2.8"
                     scale={0.94}
                     alt=""
@@ -110,7 +123,7 @@ export default function About() {
         </ul>
       </Section>
 
-      <Section ariaLabelledBy="how-it-works-title">
+      <Section id="how-it-works" ariaLabelledBy="how-it-works-title">
         <SectionHeader
           titleId="how-it-works-title"
           eyebrow="How it works"

@@ -66,6 +66,41 @@ function tintForProduct(product) {
   return product.colors?.[0]?.hex || DEFAULT_TINT;
 }
 
+/** Real colour names and hex values by slug. A colour with no hex yet gets the neutral tint, never a wrong colour. */
+function colorMetaFor(product) {
+  return Object.fromEntries(
+    (product.colors || []).map((c) => [c.slug, { label: c.name, hex: c.hex || DEFAULT_TINT }]),
+  );
+}
+
+/**
+ * Admin `material` is free text ("100 % cotton", "PC Matti", "poly-cotton"),
+ * but the filter offers a fixed list — so map text to filter ids here. Order
+ * matters: blends and named weaves must win over plain "cotton".
+ */
+const MATERIAL_RULES = [
+  ["matty", /matt[iy]\b/],
+  ["fleece", /fleece/],
+  ["canvas", /canvas/],
+  ["jute", /jute/],
+  ["cotton-blend", /poly[\s-]*cotton|cotton[\s-]*poly|blend|\bpc\b/],
+  ["cotton", /cotton/],
+  ["polyester", /polyester/],
+  ["stainless", /stainless|steel/],
+  ["ceramic", /ceramic/],
+  ["bamboo", /bamboo/],
+  ["pu", /\bpu\b|leather/],
+  ["metal", /metal/],
+  ["mixed", /mixed/],
+];
+
+export function materialFilterIds(material) {
+  const text = (material || "").toLowerCase();
+  const ids = MATERIAL_RULES.filter(([, rule]) => rule.test(text)).map(([id]) => id);
+  // A blend is not "Cotton"; cotton canvas/fleece legitimately is both.
+  return ids.includes("cotton-blend") ? ids.filter((id) => id !== "cotton" && id !== "polyester") : ids;
+}
+
 function priceTypeFromMode(priceMode) {
   if (priceMode === "FIXED") return "fixed";
   if (priceMode === "TIERED") return "tiered";
@@ -89,7 +124,15 @@ function priceNoteFromTiers(product) {
     tier.minQty < lowest.minQty ? tier : lowest,
   );
   const range = entry.maxQty == null ? `${entry.minQty}+` : `${entry.minQty}–${entry.maxQty}`;
-  return `for ${range} ${pluralUnit(product.unit)}`;
+  const note = `for ${range} ${pluralUnit(product.unit)}`;
+
+  // Show the bulk saving on the card, not only after a quantity is typed.
+  const best = product.priceTiers.reduce((lowest, tier) =>
+    Number(tier.unitPrice) < Number(lowest.unitPrice) ? tier : lowest,
+  );
+  return Number(best.unitPrice) < Number(entry.unitPrice)
+    ? `${note} · ₹${Number(best.unitPrice).toLocaleString("en-IN")} at ${best.minQty}+`
+    : note;
 }
 
 function pluralUnit(unit) {
@@ -180,6 +223,7 @@ export function mapApiProductToListingShape(product) {
     // filtering by "Promotional Products" should see a cross-listed cap or
     // pen, not just the two products that happen to primary there).
     category: product.category?.slug,
+    categoryName: product.category?.name || null,
     // Kept as {slug, sortOrder} pairs (not bare strings) so the frontend
     // can also honor ProductCategory.sortOrder for merchandising order
     // when a single category filter is active (Category Merchandising
@@ -192,6 +236,8 @@ export function mapApiProductToListingShape(product) {
     material: product.material,
     gsm: product.gsm,
     colors: (product.colors || []).map((c) => c.slug),
+    colorMeta: colorMetaFor(product),
+    materialIds: materialFilterIds(product.material),
     useCases: product.tags || [],
     customizable: product.customizable,
     // Whether Try Your Logo will actually work for this product, not just
@@ -257,7 +303,7 @@ export function mapApiSolutionToViewShape(solution) {
     heroTitle: solution.heroTitle,
     heroCopy: solution.heroCopy,
     heroImage: solution.image?.url || null,
-    heroAlt: solution.image?.alt || `${solution.name} — photography placeholder`,
+    heroAlt: solution.image?.alt || solution.name,
     challengeTitle: solution.challengeTitle,
     challengeCopy: solution.challengeCopy,
     challengePoints: solution.challengePoints || [],

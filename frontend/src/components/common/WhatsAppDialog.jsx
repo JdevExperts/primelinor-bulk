@@ -15,7 +15,7 @@ const GENERIC_MESSAGE = "Hi PrimeLinor, I'd like to talk about custom products f
  * /api/v1/config/public. If not configured, this honestly says so rather
  * than showing a fake/dead action.
  */
-export default function WhatsAppDialog({ open, onClose }) {
+export default function WhatsAppDialog({ open, onClose, message = GENERIC_MESSAGE }) {
   const [whatsappUrl, setWhatsappUrl] = useState(null);
   const [checked, setChecked] = useState(false);
 
@@ -23,11 +23,11 @@ export default function WhatsAppDialog({ open, onClose }) {
     if (!open) return;
     getPublicConfig()
       .then((cfg) => {
-        setWhatsappUrl(cfg.whatsappEnabled ? buildWhatsAppUrl(cfg.whatsappNumber, GENERIC_MESSAGE) : null);
+        setWhatsappUrl(cfg.whatsappEnabled ? buildWhatsAppUrl(cfg.whatsappNumber, message) : null);
         setChecked(true);
       })
       .catch(() => setChecked(true));
-  }, [open]);
+  }, [open, message]);
 
   return (
     <Dialog open={open} onClose={onClose} titleId="whatsapp-dialog-title" title="Continue on WhatsApp">

@@ -36,7 +36,7 @@
 }
 
 .heroVisual {
-  max-width: 260px;
+  max-width: 640px;
   margin-inline: auto;
 }
 
@@ -331,7 +331,7 @@
 
   .heroVisual {
     order: 2;
-    max-width: 200px;
+    max-width: 640px;
   }
 
   .quality {
@@ -389,4 +389,10 @@
     margin-inline: 0;
     max-width: 46ch;
   }
+}
+
+.heroPhoto {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
 }

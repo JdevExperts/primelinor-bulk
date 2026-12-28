@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { productColors } from "../../data/mockData";
+import { getColorMeta } from "../../utils/productDetail";
 import { formatInr } from "../../utils/pricing";
 import { track } from "../../analytics/track";
 import Button from "./Button";
@@ -62,7 +62,7 @@ export default function ProductCard({
             art={art}
             color={color}
             src={image}
-            alt={imageAlt || `${name} — product photography placeholder`}
+            alt={imageAlt || [name, spec].filter(Boolean).join(", ")}
             ratio="4 / 3.1"
             scale={0.96}
           />
@@ -92,8 +92,7 @@ export default function ProductCard({
         {showSwatches && visibleColors.length > 0 ? (
           <ul className={styles.swatches} aria-label={`Colours for ${name}`}>
             {visibleColors.map((id) => {
-              const swatch = productColors[id];
-              if (!swatch) return null;
+              const swatch = getColorMeta(id, product.colorMeta);
               return (
                 <li key={id}>
                   <span

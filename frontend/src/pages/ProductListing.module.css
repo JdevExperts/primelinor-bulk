@@ -393,3 +393,9 @@
     clip: rect(0 0 0 0);
   }
 }
+
+@media (min-width: 1100px) {
+  .tools {
+    flex-wrap: nowrap;
+  }
+}

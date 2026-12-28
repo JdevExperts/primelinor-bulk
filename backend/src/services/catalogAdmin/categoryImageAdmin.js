@@ -9,6 +9,7 @@
 const prisma = require("../../lib/prisma");
 const ApiError = require("../../utils/ApiError");
 const storage = require("../storage/categoryAssets");
+const { prepareCatalogUpload } = require("../imageOptimizer");
 const { validateUploadedProductImage } = require("../productAssetValidation");
 
 async function assertCategoryExists(categoryId) {
@@ -31,8 +32,11 @@ async function setCategoryImage(categoryId, file, meta = {}) {
   const result = validateUploadedProductImage(file);
   if (!result.ok) throw ApiError.badRequest(result.message);
 
-  const key = storage.generateCategoryAssetKey(categoryId, file.originalname);
-  await storage.putObject({ buffer: file.buffer, contentType: result.mimeType, key });
+  const image = await prepareCatalogUpload(file, result.mimeType).catch(() => {
+    throw ApiError.badRequest("This image could not be read. Please export it again and retry.");
+  });
+  const key = storage.generateCategoryAssetKey(categoryId, image.fileName);
+  await storage.putObject({ buffer: image.buffer, contentType: image.contentType, key });
   const url = storage.buildPublicUrl(key);
 
   const updated = await prisma.category.update({

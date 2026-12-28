@@ -5,11 +5,11 @@ import styles from "./HowItWorks.module.css";
 
 export default function HowItWorks() {
   return (
-    <Section ariaLabelledBy="how-it-works-title">
+    <Section id="how-it-works" ariaLabelledBy="how-it-works-title">
       <SectionHeader
         titleId="how-it-works-title"
         eyebrow="How it works"
-        title="Five steps from idea to delivery"
+        title="From design to delivery in five steps"
         align="center"
       />
 

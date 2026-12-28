@@ -36,8 +36,8 @@ export default function SolutionsForEveryTeam() {
       <SectionHeader
         titleId="home-solutions-title"
         eyebrow="Solutions"
-        title="Solutions for Every Team"
-        description="Find the right products for your people, industry, event or everyday business needs."
+        title="Made for your team or event"
+        description="Product ideas for companies, schools, restaurants, sports clubs and events."
         action={
           <Button
             as={Link}
@@ -46,7 +46,7 @@ export default function SolutionsForEveryTeam() {
             size="md"
             trailingIcon="arrowRight"
           >
-            View All Solutions
+            View all solutions
           </Button>
         }
       />

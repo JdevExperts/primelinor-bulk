@@ -18,6 +18,7 @@ const adminRoutes = require("./src/routes/admin.routes");
 const publicQuotesRoutes = require("./src/routes/publicQuotes.routes");
 const publicConfigRoutes = require("./src/routes/publicConfig.routes");
 const analyticsRoutes = require("./src/routes/analytics.routes");
+const pagesRoutes = require("./src/routes/pages.routes");
 const { requireStaffAuth } = require("./src/middleware/requireStaffAuth");
 const requireTrustedOrigin = require("./src/middleware/requireTrustedOrigin");
 const errorHandler = require("./src/middleware/errorHandler");
@@ -33,6 +34,11 @@ const app = express();
 if (process.env.TRUST_PROXY === "1" || process.env.TRUST_PROXY === "true") {
   app.set("trust proxy", 1);
 }
+
+// Public HTML pages, reached only through Nginx. Mounted before helmet():
+// its default CSP is meant for a JSON API and would block the site's own
+// S3 images, fonts and calls to the API subdomain.
+app.use("/__render", pagesRoutes);
 
 app.use(helmet());
 

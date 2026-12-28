@@ -6,7 +6,6 @@ export default function ShippingPolicy() {
     <LegalPageLayout
       title="Shipping & Delivery Policy"
       lastUpdated="30 August 2026"
-      description="How PrimeLinor Bulk handles delivery timelines, shipping charges, delivery partners and transit-damage reporting for bulk and customized orders."
     >
       <h2>Delivery Timeline</h2>
       <p>

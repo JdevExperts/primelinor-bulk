@@ -26,15 +26,12 @@ export default function Solutions() {
 
   return (
     <main id="main">
-      <Seo
-        title="Solutions — Built Around Your Business Need | PrimeLinor"
-        description="From uniforms and event merchandise to onboarding kits and promotional campaigns — explore custom product solutions built around how businesses actually buy."
-      />
+      <Seo />
       <section className={styles.hero} aria-labelledby="solutions-hero-title">
         <div className={`container ${styles.heroInner}`}>
           <p className="eyebrow">Solutions</p>
           <h1 id="solutions-hero-title" className={styles.heroTitle}>
-            Built Around Your Business Need
+            Custom Merchandise for Every Team
           </h1>
           <p className={styles.heroCopy}>
             From uniforms and event merchandise to onboarding kits and

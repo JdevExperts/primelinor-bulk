@@ -82,11 +82,6 @@
   color: var(--color-navy);
 }
 
-.reviewTime {
-  font-size: var(--text-caption);
-  color: var(--color-text-muted);
-}
-
 .reviewSource {
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);

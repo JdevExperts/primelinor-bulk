@@ -31,7 +31,7 @@ export default function TrustSection() {
       <SectionHeader
         titleId="trust-title"
         eyebrow="Trusted by customers"
-        title="Proof, not promises"
+        title={`Rated ${rating.value} on Google`}
         description={rating.label}
       />
 
@@ -49,7 +49,6 @@ export default function TrustSection() {
             <p className={styles.reviewText}>{review.text}</p>
             <div className={styles.reviewMeta}>
               <span className={styles.reviewName}>{review.name}</span>
-              <span className={styles.reviewTime}>{review.timeAgo}</span>
             </div>
             <span className={styles.reviewSource}>Google Review</span>
           </li>

@@ -11,7 +11,7 @@ export default function SolutionCard({ solution }) {
           art={solution.art}
           color={solution.color}
           src={solution.heroImage}
-          alt={solution.heroImage ? solution.heroAlt : `${solution.label} — photography placeholder`}
+          alt={solution.heroAlt}
           ratio="4 / 2.8"
           scale={0.94}
         />

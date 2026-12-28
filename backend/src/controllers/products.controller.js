@@ -4,6 +4,13 @@ const asyncHandler = require("../utils/asyncHandler");
 const sendSuccess = require("../utils/sendSuccess");
 const { effectivePrice, compareByEffectivePrice } = require("../services/pricing");
 const { serializeProductSummary, serializeProductDetail } = require("../services/serialize");
+const {
+  currentRotationBucket,
+  compareByRotation,
+  shouldUseRotatingOrder,
+} = require("../services/catalogRotation");
+
+const { inCategory } = require("../services/categoryFilter");
 
 const LIST_INCLUDE = {
   primaryCategory: { select: { id: true, slug: true, name: true, active: true } },
@@ -57,7 +64,7 @@ function buildWhere(query) {
   // Matches ANY category membership, not only the primary (Solutions Phase
   // 0 §H) — a dry-fit tee whose primary is T-Shirts but is also mapped to
   // Sports Teams & Clubs shows up when filtering by either category.
-  if (query.category) where.categories = { some: { category: { slug: query.category } } };
+  if (query.category) where.categories = { some: { category: inCategory(query.category) } };
   if (query.material) where.material = { equals: query.material, mode: "insensitive" };
   if (query.customizable !== undefined) where.customizable = query.customizable;
   if (query.color) where.colors = { some: { active: true, color: { slug: query.color } } };
@@ -116,8 +123,13 @@ function categoryMembershipSortOrder(product, categorySlug) {
  * independent ordering regardless of which category filter is active
  * (Solutions/Catalogue Merchandising Audit §5/§6) — this never touches PDP
  * or primaryCategory semantics, only the LIST endpoint's default order.
+ *
+ * `rotationBucket` — only passed for the bare, unfiltered "recommended"
+ * request (see `shouldUseRotatingOrder`); every other case (a category
+ * filter, an explicit sort, search) ignores it entirely and keeps its
+ * existing ordering, so this is purely additive.
  */
-function sortProducts(products, sortKey, categorySlug) {
+function sortProducts(products, sortKey, categorySlug, rotationBucket) {
   const list = [...products];
   const byName = (a, b) => a.name.localeCompare(b.name);
 
@@ -139,6 +151,9 @@ function sortProducts(products, sortKey, categorySlug) {
           return ca - cb || a.sortOrder - b.sortOrder || byName(a, b);
         });
       }
+      if (rotationBucket != null) {
+        return list.sort((a, b) => compareByRotation(rotationBucket, a, b));
+      }
       return list.sort((a, b) => a.sortOrder - b.sortOrder || byName(a, b));
   }
 }
@@ -150,7 +165,14 @@ exports.getProducts = asyncHandler(async (req, res) => {
 
   const all = await prisma.product.findMany({ where, include: LIST_INCLUDE });
   const priceFiltered = applyPriceRange(all, query);
-  const sorted = sortProducts(priceFiltered, query.sort, query.category);
+  const rotationBucket = shouldUseRotatingOrder(query) ? currentRotationBucket() : null;
+  const sorted = sortProducts(
+    priceFiltered,
+    query.sort,
+    // A rotating shelf ignores the category's fixed merchandising order.
+    rotationBucket == null ? query.category : null,
+    rotationBucket,
+  );
 
   const total = sorted.length;
   const start = (query.page - 1) * query.limit;
