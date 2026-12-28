@@ -1,5 +1,17 @@
 # Launch checklist
 
+**Steps 2 and 3 are automated.** On the server, in the project folder:
+
+```bash
+git rev-parse HEAD        # first time only: note this, it is the version live today
+git fetch && git checkout rotation && git pull
+./deployment.sh           # database backup, build, backend, frontend, checks
+```
+
+If something goes wrong: `./deployment.sh rollback`. Other options are listed at the top of the script.
+On the very first run, rollback restores the old frontend, but for the old backend check out the commit you noted and restart PM2.
+Nginx (step 4) is still done by hand, once.
+
 Order matters: backend first, then frontend, then Nginx. The site keeps working between steps. There are no database migrations.
 
 ## 1. Before you start

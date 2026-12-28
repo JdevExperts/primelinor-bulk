@@ -11,7 +11,7 @@
 export const aboutHero = {
   eyebrow: "About PrimeLinor",
   title: "Custom Printing for Businesses, Based in Noida",
-  copy: "PrimeLinor supplies custom T-shirts, uniforms, corporate gifts and promotional products to businesses across India. You get clear minimums and one point of contact.",
+  copy: "We make custom T-shirts and uniforms in our own setup, from cutting to packing, and supply corporate gifts and promotional products across India.",
   primaryCtaLabel: "Explore Products",
   primaryCtaTo: "/products",
   secondaryCtaLabel: "Request a Quote",
@@ -57,7 +57,7 @@ export const whatWeCreate = [
 ];
 
 export const valuePoints = [
-  { title: "Flexible Quantities", description: "Product-level minimums instead of one fixed order size." },
+  { title: "In-House Manufacturing", description: "We cut, stitch, print and pack garments ourselves." },
   { title: "Product-Level MOQs", description: "Each product carries its own minimum, not a blanket rule." },
   { title: "Custom Branding", description: "Your logo, printed or embroidered in the position you choose." },
   { title: "Artwork Approval", description: "You confirm artwork and placement before production." },

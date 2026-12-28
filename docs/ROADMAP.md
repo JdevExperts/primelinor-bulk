@@ -53,11 +53,12 @@ Single source of truth for this work. Update it in the same change that complete
 - [x] 5.1 List of exact product fixes: `docs/CATALOGUE-FIXES.md`
 - [!] 5.2 Apply those fixes in Admin
 - [!] 5.3 Add prices, or a starting price, to the 42 quote-only products
-- [!] 5.4 Before launch: remove the IIT Delhi photo (no permission) and the Team India photo (permission not confirmed). NIT AP photos can replace the first once permitted
+- [~] 5.4 Replacement college and cricket images are made; upload in Admin needs the owner to sign in. "IIM Rohtak" (same college product) and "POCO" / "Luxe Fitness" (Dry-Fit Performance) photos also need permission or replacing
 - [!] 5.5 Real photos: finished orders, printing, team
 
 ## Phase 6: Launch and measure
 - [x] 6.1 Deployment checklist: `docs/LAUNCH.md`
+- [x] 6.1b `deployment.sh`: backup, build, deploy, checks and rollback
 - [!] 6.2 Deploy backend, frontend and Nginx changes
 - [!] 6.2b Shrink existing images (preview: 139 local images, 146 MB to 8 MB)
 - [!] 6.3 Google Search Console: verify domain, submit sitemap
@@ -73,7 +74,7 @@ Single source of truth for this work. Update it in the same change that complete
 - [x] Q2 All four printing methods are offered
 - [x] Q3 No permission for IIT Delhi: photo must be replaced, see 5.4
 - [x] Q5 New corporate office address: D-128, 2nd Floor, Sector 10, Noida 201301 (site, structured data, quotation PDFs)
-- [!] Q4 Can customers visit the office, and can they get a sample first? The Noida page and FAQs say to ask.
+- [x] Q4 Customers can visit the office and ask for a sample. Own manufacturing, from cutting to packing (added to the homepage FAQ, Noida and About pages)
 - [!] Q6 NIT AP photos: get written permission and send the image files
 
 ## Later, once Search Console has 4 to 8 weeks of data

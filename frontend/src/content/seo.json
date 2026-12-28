@@ -21,7 +21,7 @@
   "pages": {
     "/": {
       "title": "Custom T-Shirt Printing & Bulk Orders in India | PrimeLinor",
-      "description": "Custom T-shirts, uniforms and corporate gifts in bulk, printed or embroidered with your logo. Based in Noida, supplying across India. Get a quote."
+      "description": "Custom T-shirts and uniforms in bulk from a Noida manufacturer, printed or embroidered with your logo. Corporate gifts too. Get a quote."
     },
     "/products": {
       "title": "Custom Printed Products for Bulk Orders | PrimeLinor",
@@ -37,7 +37,7 @@
     },
     "/about": {
       "title": "About PrimeLinor: Custom Printing Company in Noida",
-      "description": "PrimeLinor is a Noida-based supplier of custom apparel, uniforms, corporate gifts and promotional products for businesses across India."
+      "description": "PrimeLinor manufactures custom T-shirts and uniforms in-house, from cutting to packing, and supplies corporate gifts to businesses across India."
     },
     "/contact": {
       "title": "Contact PrimeLinor in Noida: Bulk Order Enquiries",
@@ -75,7 +75,11 @@
     },
     {
       "q": "Can I see a sample first?",
-      "a": "Yes, ask us about a sample when you enquire. We'll confirm what is available for that product."
+      "a": "Yes. Ask for a sample when you enquire, or visit our Noida office to see fabrics and prints. Sample and courier charges may apply."
+    },
+    {
+      "q": "Do you make the T-shirts yourselves?",
+      "a": "Yes. We have our own garment manufacturing setup, from cutting and stitching to printing and packing."
     },
     {
       "q": "Do you deliver across India?",
@@ -668,7 +672,7 @@
       "description": "Custom T-shirt printing in Noida for companies, colleges and events across Delhi NCR. Visit us in Sector 10 or send your design for a bulk quote.",
       "eyebrow": "Noida & Delhi NCR",
       "h1": "T-Shirt Printing in Noida & Delhi NCR",
-      "intro": "PrimeLinor is based in Sector 10, Noida. We supply custom printed T-shirts, polos and uniforms to companies, colleges and event teams across Delhi NCR and the rest of India.",
+      "intro": "PrimeLinor is based in Sector 10, Noida. We make custom printed T-shirts, polos and uniforms in-house, from cutting to packing, for companies, colleges and event teams across Delhi NCR and the rest of India.",
       "sections": [
         {
           "heading": "Visit or talk to us",
@@ -696,7 +700,7 @@
       "faqs": [
         {
           "q": "Can I see the fabric before ordering?",
-          "a": "Yes. Contact us to arrange a visit or ask about a sample."
+          "a": "Yes. Visit our Sector 10 office to see and feel the fabrics, or ask us for a sample. Sample and courier charges may apply."
         },
         {
           "q": "Do you deliver outside Noida?",
