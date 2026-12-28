@@ -183,7 +183,7 @@
 }
 
 .searchInput {
-  width: 260px;
+  width: 200px;
   border: none;
   background: transparent;
   outline: none;
@@ -192,6 +192,10 @@
 
 .searchInput::placeholder {
   color: var(--color-text-muted);
+}
+
+.quoteCta {
+  white-space: nowrap;
 }
 
 .menuToggle {
@@ -283,5 +287,12 @@
   .menuToggle {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* Too narrow for logo, button and menu; the menu panel has the same button. */
+@media (max-width: 359px) {
+  .quoteCta {
+    display: none;
   }
 }

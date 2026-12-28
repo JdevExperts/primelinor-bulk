@@ -19,7 +19,7 @@ module.exports = {
   // only — not "PrimeLinor Bulk" — per owner instruction.
   BUSINESS_NAME: "PrimeLinor",
   BUSINESS_TAGLINE: "Custom Products for Your Brand",
-  ADDRESS_LINES: ["2nd Floor, C-107, C Block", "Sector 10, Noida, Uttar Pradesh 201301, India"],
+  ADDRESS_LINES: ["D-128, 2nd Floor, Sector 10", "Noida, Uttar Pradesh 201301, India"],
   WEBSITE_URL: "https://primelinorbulk.com",
   WEBSITE_DISPLAY: "primelinorbulk.com",
 };

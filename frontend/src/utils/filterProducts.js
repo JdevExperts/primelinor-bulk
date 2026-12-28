@@ -80,7 +80,7 @@ export function hasActiveFilters(filters) {
  * slug. Optional and defaults to the static map so any other caller keeps
  * working unchanged.
  */
-export function getActiveFilterChips(filters, categoryLabels = categoryLabelById) {
+export function getActiveFilterChips(filters, categoryLabels = categoryLabelById, colorMeta = productColors) {
   const chips = [];
 
   filters.categories.forEach((id) => {
@@ -115,7 +115,7 @@ export function getActiveFilterChips(filters, categoryLabels = categoryLabelById
       key: `colors:${id}`,
       group: "colors",
       id,
-      label: productColors[id]?.label || id,
+      label: colorMeta[id]?.label || id,
     });
   });
 
@@ -178,7 +178,7 @@ export function filterProducts(products, filters, query) {
 
     if (
       filters.materials.length &&
-      !filters.materials.includes(product.material)
+      !filters.materials.some((id) => (product.materialIds || [product.material]).includes(id))
     ) {
       return false;
     }
@@ -218,7 +218,7 @@ export function filterProducts(products, filters, query) {
     if (filters.customizable && !product.customizable) return false;
 
     if (needle) {
-      const category = categoryLabelById[product.category] || "";
+      const category = product.categoryName || categoryLabelById[product.category] || "";
       const code = (product.productCode || "").toLowerCase();
       const haystack = `${product.name} ${product.spec} ${category} ${code}`.toLowerCase();
       // Also match the Product Code ignoring separators, so "PL-PO-001",
@@ -246,8 +246,8 @@ function categoryMembershipSortOrder(product, categorySlug) {
  * Merchandising order (ProductCategory.sortOrder) only applies when
  * exactly one category is selected — the same category-specific ordering
  * GET /products?category=X already applies server-side (Category
- * Merchandising Audit §5/§6). Multiple categories selected, or none, falls
- * back to the product's own global `recommended` rank, unchanged.
+ * Merchandising Audit §5/§6). Multiple categories selected, or none, keeps
+ * the API's own (rotating) order.
  */
 export function sortProducts(products, sortId, activeCategoryIds) {
   const list = [...products];
@@ -285,10 +285,9 @@ export function sortProducts(products, sortId, activeCategoryIds) {
           return ca - cb || (a.recommended || 99) - (b.recommended || 99) || byName(a, b);
         });
       }
-      return list.sort(
-        (a, b) =>
-          (a.recommended || 99) - (b.recommended || 99) || byName(a, b),
-      );
+      // Keep the order the API sent. It already rotates every few days;
+      // re-sorting here would undo that and show everyone the same products.
+      return list;
   }
 }
 

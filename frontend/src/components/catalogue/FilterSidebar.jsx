@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { listingFilterOptions, productColors } from "../../data/mockData";
+import { listingFilterOptions } from "../../data/mockData";
 import Icon from "../ui/Icon";
 import styles from "./FilterSidebar.module.css";
 
@@ -11,7 +11,6 @@ const INITIAL_OPEN = {
   moq: false,
   price: true,
   useCase: false,
-  more: false,
 };
 
 function FilterGroup({ id, title, open, onToggle, children }) {
@@ -64,6 +63,7 @@ export default function FilterSidebar({
   onCustomizable,
   idPrefix,
   categories,
+  colors,
 }) {
   const reactId = useId();
   const prefix = idPrefix || reactId;
@@ -77,6 +77,8 @@ export default function FilterSidebar({
 
   return (
     <div className={styles.filters}>
+      {/* Hidden on a category page: the page itself is the category. */}
+      {categoryOptions.length > 0 ? (
       <FilterGroup
         id={`${prefix}-category`}
         title="Category"
@@ -95,6 +97,7 @@ export default function FilterSidebar({
           ))}
         </div>
       </FilterGroup>
+      ) : null}
 
       <FilterGroup
         id={`${prefix}-material`}
@@ -141,7 +144,7 @@ export default function FilterSidebar({
         onToggle={() => toggleGroup("color")}
       >
         <div className={styles.colors} role="group" aria-label="Color">
-          {Object.entries(productColors).map(([id, swatch]) => {
+          {Object.entries(colors).map(([id, swatch]) => {
             const inputId = `${prefix}-color-${id}`;
             const checked = filters.colors.includes(id);
             return (
@@ -230,18 +233,6 @@ export default function FilterSidebar({
           onChange={onCustomizable}
         />
       </div>
-
-      <FilterGroup
-        id={`${prefix}-more`}
-        title="More filters"
-        open={open.more}
-        onToggle={() => toggleGroup("more")}
-      >
-        <p className={styles.moreCopy}>
-          Printing methods and other technical options will sit here later.
-          Most buyers choose products by fabric, colour and quantity first.
-        </p>
-      </FilterGroup>
     </div>
   );
 }

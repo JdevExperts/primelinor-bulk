@@ -1,49 +1,72 @@
+import { Link } from "react-router-dom";
+import { businessConfig } from "../../data/siteConfig";
+import { heroCampaigns, trust } from "../../data/homeData";
+import { track } from "../../analytics/track";
+import { buildWhatsAppUrl } from "../../utils/whatsapp";
+import Button from "../ui/Button";
+import Icon from "../ui/Icon";
 import CampaignBanner from "./CampaignBanner";
-import { heroCampaigns } from "../../data/mockData";
 import styles from "./Hero.module.css";
 
 const PRIMARY = "hero_primary";
-const SECONDARIES = ["hero_secondary_1", "hero_secondary_2"];
+const whatsappUrl = buildWhatsAppUrl(
+  businessConfig.whatsappNumber,
+  "Hi PrimeLinor, I'd like a quote for a bulk order.",
+);
 
 /**
- * Homepage campaign wall. Layout is driven by `heroCampaigns` in mockData —
- * swapping creatives, hrefs or active flags is a data change, not a layout
- * rewrite. Inactive records are omitted; missing secondaries do not collapse
- * the primary into a broken grid.
+ * Homepage opening: the page's real, visible <h1> and two ways to enquire
+ * over the main photo, with campaign tiles beside it. Creatives and copy
+ * come from `heroCampaigns` in homeData.js.
  */
 export default function Hero() {
   const active = heroCampaigns
     .filter((item) => item.isActive)
     .sort((a, b) => a.sortOrder - b.sortOrder);
-
   const primary = active.find((item) => item.placement === PRIMARY);
-  const secondaries = SECONDARIES.map((placement) =>
-    active.find((item) => item.placement === placement)
-  ).filter(Boolean);
+  const secondaries = active.filter((item) => item.placement !== PRIMARY).slice(0, 2);
 
-  if (!primary && secondaries.length === 0) return null;
-
-  const layout = !primary
-    ? styles.noPrimary
-    : secondaries.length === 0
-      ? styles.solo
-      : secondaries.length === 1
-        ? styles.oneSecondary
-        : "";
+  if (!primary) return null;
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <h1 id="hero-title" className="visually-hidden">
-        Custom Products for Your Brand
-      </h1>
-
-      <div className={`container ${styles.inner}`}>
-        <div className={`${styles.grid} ${layout}`}>
-          {primary ? (
-            <div className={styles.primary}>
-              <CampaignBanner banner={primary} priority />
+      <div className="container">
+        <div className={`${styles.grid} ${secondaries.length ? "" : styles.solo}`}>
+          <div className={styles.primary}>
+            <img
+              className={styles.photo}
+              src={primary.desktopImage}
+              alt={primary.altText}
+              width="1796"
+              height="876"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div className={styles.copy}>
+              <p className={styles.eyebrow}>{primary.eyebrow}</p>
+              <h1 id="hero-title" className={styles.title}>
+                {primary.title}
+              </h1>
+              <p className={styles.subtitle}>{primary.subtitle}</p>
+              <div className={styles.ctas}>
+                <Button as={Link} to={{ pathname: "/", hash: "#request-quote" }} size="md">
+                  Get a Bulk Quote
+                </Button>
+                <Button
+                  as="a"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="secondary"
+                  size="md"
+                  icon="chat"
+                  onClick={() => track("WHATSAPP_CLICK", { metadata: { context: "home_hero" } })}
+                >
+                  WhatsApp Us
+                </Button>
+              </div>
             </div>
-          ) : null}
+          </div>
 
           {secondaries.map((banner) => (
             <div key={banner.id} className={styles.secondary}>
@@ -51,6 +74,27 @@ export default function Hero() {
             </div>
           ))}
         </div>
+
+        <ul className={styles.trust} aria-label="Why order from PrimeLinor">
+          <li>
+            <Icon name="star" size={18} fill="currentColor" />
+            <a href={trust.rating.url} target="_blank" rel="noopener noreferrer">
+              Rated {trust.rating.value} on Google
+            </a>
+          </li>
+          <li>
+            <Icon name="package" size={18} />
+            Clear minimums on every product
+          </li>
+          <li>
+            <Icon name="check" size={18} />
+            Artwork approved by you first
+          </li>
+          <li>
+            <Icon name="pin" size={18} />
+            Based in Noida, supplying across India
+          </li>
+        </ul>
       </div>
     </section>
   );

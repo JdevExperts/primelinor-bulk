@@ -132,3 +132,20 @@ test("shouldUseRotatingOrder: false for any explicit sort choice", () => {
   assert.equal(shouldUseRotatingOrder({ sort: "moq_asc" }), false);
   assert.equal(shouldUseRotatingOrder({ sort: "newest" }), false);
 });
+
+test("shouldUseRotatingOrder: `rotate` lets a category shelf rotate, but never overrides search, sort or other filters", () => {
+  const shelf = { sort: "recommended", category: "apparel", rotate: true };
+  assert.equal(shouldUseRotatingOrder(shelf), true);
+  assert.equal(shouldUseRotatingOrder({ ...shelf, search: "polo" }), false);
+  assert.equal(shouldUseRotatingOrder({ ...shelf, sort: "newest" }), false);
+  assert.equal(shouldUseRotatingOrder({ ...shelf, color: "navy" }), false);
+});
+
+test("Products page keeps the API's rotated order instead of re-sorting it", async () => {
+  // filterProducts.js uses Vite-style extensionless imports, so check the source.
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const source = fs.readFileSync(path.join(__dirname, "../../frontend/src/utils/filterProducts.js"), "utf8");
+  const recommended = source.slice(source.indexOf('case "recommended"'), source.indexOf("export function pageNumbers"));
+  assert.match(recommended, /\n      return list;\n/);
+});

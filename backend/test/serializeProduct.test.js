@@ -100,3 +100,9 @@ test("serializeProductSummary: an inactive secondary category membership is excl
     ["polo"],
   );
 });
+
+test("serializeProductSummary: a deactivated colour is never shown to customers", () => {
+  const color = (slug, active) => ({ color: { id: slug, slug, name: slug, hex: "#000000", active } });
+  const result = serializeProductSummary(baseProduct({ colors: [color("navy", true), color("navy-test", false)] }));
+  assert.deepEqual(result.colors.map((c) => c.slug), ["navy"]);
+});

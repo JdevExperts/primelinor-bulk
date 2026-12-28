@@ -39,14 +39,13 @@ export const heroCampaigns = [
   {
     id: "hero-apparel",
     placement: "hero_primary",
-    title: "Premium T-Shirts & Uniforms",
-    eyebrow: "Custom Apparel",
-    subtitle: "Custom apparel for teams, events and businesses.",
-    ctaLabel: "Explore Apparel",
+    title: "Custom T-Shirts & Uniforms, Printed in Bulk",
+    eyebrow: "Bulk orders with your logo",
+    subtitle: "Printed or embroidered for teams, events and businesses. Most T-shirts start at 50 pieces.",
     altText: "PrimeLinor customized T-shirts, polo T-shirts and corporate uniforms",
     desktopImage: "/images/hero/hero-apparel-main.jpg",
     mobileImage: null,
-    href: "/products",
+    href: "/custom-apparel",
     isActive: true,
     sortOrder: 1,
     objectPosition: "center",
@@ -59,7 +58,7 @@ export const heroCampaigns = [
     altText: "Custom sports teamwear and jerseys",
     desktopImage: "/images/hero/hero-sports-teamwear.jpg",
     mobileImage: null,
-    href: "/products",
+    href: "/solutions/sports-teams-clubs",
     isActive: true,
     sortOrder: 2,
     objectPosition: "center",
@@ -72,7 +71,7 @@ export const heroCampaigns = [
     altText: "Visiting cards and business print products",
     desktopImage: "/images/hero/hero-visiting-cards.jpg",
     mobileImage: null,
-    href: "/products",
+    href: "/visiting-cards",
     isActive: true,
     sortOrder: 3,
     objectPosition: "center",
@@ -94,20 +93,24 @@ export const heroCampaigns = [
  *
  * `targetCategory` is a real backend Category slug — CategoryGrid hands it
  * to Product Listing via the same `location.state` pattern Solutions
- * pages already use. All 9 (including Visiting Cards) are now real
+ * pages already use. All of them are now real
  * catalogue categories with real S3-backed images (see
  * backend/scripts/backfillCategoryImages.js) — nothing here should need a
  * `href` override to a non-catalogue destination anymore.
  */
+// 12 entries fill every row at 4, 3 and 2 columns.
 export const categories = [
   { id: "tshirts", targetCategory: "tshirts", art: "tshirt", color: "#e3e6eb" },
   { id: "polo", targetCategory: "polo", art: "polo", color: "#22304a" },
-  { id: "bags", targetCategory: "bags", art: "tote", color: "#e3ddd0" },
+  { id: "hoodies", targetCategory: "hoodies", art: "hoodie", color: "#3c4a63" },
+  { id: "uniforms", targetCategory: "uniforms", art: "polo", color: "#5c2733" },
+  { id: "caps", targetCategory: "caps", art: "cap", color: "#2b2b33" },
+  { id: "bags", targetCategory: "bags", art: "backpack", color: "#22304a" },
   { id: "bottles", targetCategory: "bottles", art: "bottle", color: "#dfe3e8" },
+  { id: "mugs", targetCategory: "mugs", art: "mug", color: "#e3e6eb" },
   { id: "notebooks", targetCategory: "notebooks", art: "notebook", color: "#2b2b33" },
-  { id: "promotional", targetCategory: "promotional", art: "pen", color: "#22304a" },
-  { id: "calendars", targetCategory: "calendars", art: "notebook", color: "#3c4a63" },
-  { id: "gift-kits", targetCategory: "kits", art: "kit", color: "#dde1e8" },
+  { id: "pens", targetCategory: "pens", art: "pen", color: "#22304a" },
+  { id: "kits", targetCategory: "kits", art: "kit", color: "#dde1e8" },
   { id: "visiting-cards", targetCategory: "visiting-cards", art: "notebook", color: "#f2ede3" },
 ];
 
@@ -117,10 +120,10 @@ export const categories = [
 
 export const howItWorks = [
   { id: 1, title: "Choose", description: "Pick a product that fits your brand." },
-  { id: 2, title: "Customize", description: "Add your logo, colour and placement." },
-  { id: 3, title: "Preview", description: "See the branding before you commit." },
-  { id: 4, title: "Request Quote", description: "Share quantity and delivery city." },
-  { id: 5, title: "Order", description: "Confirm and we produce and deliver." },
+  { id: 2, title: "Customise", description: "Share your logo, colours and print position." },
+  { id: 3, title: "Get a quote", description: "We confirm price, method and delivery." },
+  { id: 4, title: "Approve", description: "Check the artwork before we print." },
+  { id: 5, title: "Receive", description: "We produce and dispatch your order." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -131,9 +134,9 @@ export const trust = {
   rating: {
     source: "Google Reviews",
     value: 4.8,
-    count: 28,
+    count: 56,
     url: "https://www.google.com/maps/place/PrimeLinor/@28.5891563,77.3319841,17z/data=!3m1!4b1!4m6!3m5!1s0x390ce5dc2bce1395:0xeb94b99601375e18!8m2!3d28.5891563!4d77.3319841!16s%2Fg%2F11nbn1qdkb?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MDgyNS4wIKXMDSoASAFQAw%3D%3D",
-    label: "Rated 4.8 on Google by 28 customers for print quality, fabric quality and service.",
+    label: "What customers say about our print quality, fabric and service.",
   },
   /**
    * Real, verified Google reviews for PrimeLinor — no invented quotes.
@@ -146,7 +149,6 @@ export const trust = {
       id: "sakshi-gupta",
       name: "Sakshi Gupta",
       rating: 5,
-      timeAgo: "4 months ago",
       text: "We placed a bulk order and the quality exceeded our expectations. The printing is clean and the fabric is very comfortable. Great service!",
       featuredOnHome: true,
     },
@@ -154,7 +156,6 @@ export const trust = {
       id: "asif-raja",
       name: "Asif Raja",
       rating: 5,
-      timeAgo: "4 months ago",
       text: "excellent print quality, fast service, good finishing",
       featuredOnHome: true,
     },
@@ -162,7 +163,6 @@ export const trust = {
       id: "rohan-tiwari",
       name: "Rohan Tiwari",
       rating: 5,
-      timeAgo: "3 months ago",
       text: "Best quality production they have at reasonable rates. Must try them. They are best.",
       featuredOnHome: true,
     },
@@ -170,7 +170,6 @@ export const trust = {
       id: "pradyumn-aggarwal",
       name: "Pradyumn Aggarwal",
       rating: 5,
-      timeAgo: "a month ago",
       text: "Good quality t shirt with Nice print",
       featuredOnHome: true,
     },
@@ -178,7 +177,6 @@ export const trust = {
       id: "naveen-kumar",
       name: "Naveen Kumar",
       rating: 5,
-      timeAgo: "2 months ago",
       text: "Best quality best price thank you prime Linor",
       featuredOnHome: false,
     },

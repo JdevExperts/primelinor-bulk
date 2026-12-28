@@ -6,10 +6,10 @@ import WhatsAppDialog from "../common/WhatsAppDialog";
 import {
   businessConfig,
   footerColumns,
-  footerLinkRoutes,
   footerPolicies,
   socialLinks,
 } from "../../data/siteConfig";
+import { categoryPath } from "../../content";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -17,7 +17,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className={`${styles.footer} on-dark`} id="about">
+      <footer className={`${styles.footer} on-dark`}>
         <div className="container">
           <div className={styles.top}>
             <div className={styles.brand}>
@@ -42,7 +42,7 @@ export default function Footer() {
                   </a>
                 </p>
                 <p className={styles.contactRow}>
-                  <strong className={styles.contactLabel}>Official Address:</strong>{" "}
+                  <strong className={styles.contactLabel}>Corporate Office:</strong>{" "}
                   <span className={styles.contactMeta}>{businessConfig.addressLines.join(", ")}</span>
                 </p>
               </div>
@@ -57,22 +57,16 @@ export default function Footer() {
                 <div key={column.id} className={styles.column}>
                   <h2 className={styles.columnTitle}>{column.title}</h2>
                   <ul className={styles.columnList}>
-                    {column.links.map((link) => {
-                      const to = footerLinkRoutes[link];
-                      return (
-                        <li key={link}>
-                          {to ? (
-                            <Link className={styles.columnLink} to={to}>
-                              {link}
-                            </Link>
-                          ) : (
-                            <a className={styles.columnLink} href="#top">
-                              {link}
-                            </a>
-                          )}
-                        </li>
-                      );
-                    })}
+                    {column.links.map((link) => (
+                      <li key={link.label}>
+                        <Link
+                          className={styles.columnLink}
+                          to={link.href || categoryPath(link.category)}
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               ))}

@@ -6,7 +6,6 @@ export default function ReturnReplacementPolicy() {
     <LegalPageLayout
       title="Return & Replacement Policy"
       lastUpdated="30 August 2026"
-      description="How PrimeLinor Bulk handles replacement requests for bulk and customized orders, including eligible issues, reporting, and resolution."
     >
       <h2>Customized Products</h2>
       <p>

@@ -29,6 +29,8 @@ const listProductsQuerySchema = z
     minPrice: numberFromString,
     maxPrice: numberFromString,
     sort: z.enum(SORT_VALUES).default("recommended"),
+    // Opt a category shelf (e.g. the homepage) into the rotating order.
+    rotate: z.enum(["true"]).transform(() => true).optional(),
   })
   .strict();
 

@@ -126,6 +126,7 @@ Highlights (see the file for defaults and comments):
 | `DATABASE_URL` | PostgreSQL connection string — required in every environment |
 | `FRONTEND_ORIGIN` | Comma-separated CORS allowlist |
 | `PUBLIC_APP_URL` | Canonical frontend origin — builds `/quote/:token` links and the sitemap |
+| `FRONTEND_DIST_DIR` | Folder of the built frontend that Nginx serves. Enables server-sent page content, link previews and real 404s |
 | `BACKEND_PUBLIC_URL` | This backend's own reachable base URL (local artwork preview links, dev only) |
 | `JWT_SECRET` | Signs the admin session cookie — required in production |
 | `ARTWORK_URL_SECRET` | Signs dev-only local artwork preview links (unused once S3 is configured) |
@@ -300,6 +301,10 @@ server {
     listen 443 ssl; # managed by Certbot
 }
 ```
+
+**Pending change:** `deploy/nginx-primelinorbulk.conf` replaces the main and
+admin blocks above (server-sent pages, sitemap, gzip, www redirect). See
+`docs/LAUNCH.md`. Progress is tracked in `docs/ROADMAP.md`.
 
 This documents the actual live config for reference — no Nginx config is
 modified by this repository; the live host is managed directly.

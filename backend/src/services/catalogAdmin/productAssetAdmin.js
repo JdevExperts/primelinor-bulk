@@ -16,6 +16,7 @@
 const prisma = require("../../lib/prisma");
 const ApiError = require("../../utils/ApiError");
 const storage = require("../storage/productAssets");
+const { prepareCatalogUpload } = require("../imageOptimizer");
 const { validateUploadedProductImage } = require("../productAssetValidation");
 
 async function assertProductExists(productId) {
@@ -43,8 +44,11 @@ async function createAssetFromUpload(productId, file, meta) {
   const result = validateUploadedProductImage(file);
   if (!result.ok) throw ApiError.badRequest(result.message);
 
-  const key = storage.generateProductAssetKey(productId, file.originalname);
-  await storage.putObject({ buffer: file.buffer, contentType: result.mimeType, key });
+  const image = await prepareCatalogUpload(file, result.mimeType).catch(() => {
+    throw ApiError.badRequest("This image could not be read. Please export it again and retry.");
+  });
+  const key = storage.generateProductAssetKey(productId, image.fileName);
+  await storage.putObject({ buffer: image.buffer, contentType: image.contentType, key });
   const url = storage.buildPublicUrl(key);
 
   return prisma.productAsset.create({

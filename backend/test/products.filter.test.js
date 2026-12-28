@@ -19,7 +19,11 @@ test("buildWhere: maps category/material/customizable/color", () => {
     customizable: true,
     color: "navy",
   });
-  assert.equal(where.categories.some.category.slug, "tshirts");
+  // Matches the category itself or, for a parent like Apparel, its children.
+  assert.deepEqual(where.categories.some.category.OR, [
+    { slug: "tshirts" },
+    { parent: { slug: "tshirts", active: true } },
+  ]);
   assert.equal(where.material.equals, "cotton");
   assert.equal(where.customizable, true);
   assert.equal(where.colors.some.color.slug, "navy");

@@ -16,7 +16,7 @@ export default function SolutionFeature({ feature, reversed = false, tone = "whi
             color={feature.color}
             ratio="4 / 2.8"
             scale={0.94}
-            alt={`${feature.title} — photography placeholder`}
+            alt={feature.title}
           />
         </div>
         <div className={styles.copy}>

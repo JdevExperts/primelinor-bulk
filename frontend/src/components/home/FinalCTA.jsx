@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { submitLead } from "../../api/leads";
 import QuoteModal from "../product/QuoteModal";
 import Button from "../ui/Button";
@@ -13,7 +13,16 @@ import styles from "./FinalCTA.module.css";
  * matching the same generic-enquiry pattern used on About/Solutions.
  */
 export default function FinalCTA() {
+  const { hash, key } = useLocation();
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const [handledKey, setHandledKey] = useState(null);
+
+  // Every "Get a Quote" link across the site lands here, so open the form
+  // straight away instead of asking for a second click.
+  if (hash === "#request-quote" && handledKey !== key) {
+    setHandledKey(key);
+    setQuoteOpen(true);
+  }
 
   return (
     <section
@@ -26,12 +35,12 @@ export default function FinalCTA() {
           <p className="eyebrow">Start your project</p>
 
           <h2 id="final-cta-title" className={styles.title}>
-            Ready to create something for your brand?
+            Get a price for your bulk order
           </h2>
 
           <p className={styles.description}>
-            Share what you need and the quantity you are considering. Our team
-            will come back with pricing, samples and timelines.
+            Tell us the product, quantity and date. We&rsquo;ll reply with
+            pricing, print options and a delivery estimate.
           </p>
 
           <div className={styles.ctas}>
@@ -48,7 +57,7 @@ export default function FinalCTA() {
 
           <p className={styles.note}>
             <Icon name="chat" size={16} className={styles.noteIcon} />
-            No account needed. Prefer to talk it through? Continue on WhatsApp.
+            No account needed. You can also continue on WhatsApp from the form.
           </p>
         </div>
       </div>

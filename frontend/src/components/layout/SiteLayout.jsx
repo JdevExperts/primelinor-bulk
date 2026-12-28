@@ -12,14 +12,16 @@ import { trust } from "../../data/homeData";
  * once, not per-page. Deliberately no LocalBusiness (no confirmed
  * production address yet) and no AggregateRating/Review (self-hosted
  * rating markup doesn't meet Google's rich-result eligibility rules
- * without a compliant third-party aggregator; the real 4.8/28-review
+ * without a compliant third-party aggregator; the real Google
  * figure is shown to customers in the homepage trust section instead,
  * linking out to the real Google listing rather than asserted as schema
  * here). `url` is built from window.location.origin rather than a
  * hardcoded domain — no production domain has been chosen yet.
  */
 function injectOrganizationJsonLd() {
-  const existing = document.head.querySelector('script[data-seo="org-jsonld"]');
+  // The server already sends fuller, per-page structured data (backend
+  // pageRenderer.js); this is only the fallback when it isn't in use.
+  const existing = document.head.querySelector('script[type="application/ld+json"]');
   if (existing) return;
 
   const script = document.createElement("script");

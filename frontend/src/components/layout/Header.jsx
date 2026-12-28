@@ -3,12 +3,11 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
 import Logo from "./Logo";
-import {
-  listingMegaCategory,
-  primaryNav,
-  productsMegaMenu,
-} from "../../data/mockData";
+import { primaryNav, productsMegaMenu } from "../../data/siteConfig";
+import { categoryPath } from "../../content";
 import styles from "./Header.module.css";
+
+const QUOTE_LINK = { pathname: "/", hash: "#request-quote" };
 
 function routeTo(href) {
   if (href.startsWith("/#")) {
@@ -58,7 +57,8 @@ export default function Header() {
 
   const submitSearch = (event) => {
     event.preventDefault();
-    navigate("/products", { state: { q: searchQuery.trim() } });
+    const q = searchQuery.trim();
+    navigate(q ? `/products?q=${encodeURIComponent(q)}` : "/products");
     setMobileOpen(false);
   };
 
@@ -127,18 +127,13 @@ export default function Header() {
                           <p className={styles.megaTitle}>{group.title}</p>
                           <ul className={styles.megaList}>
                             {group.items.map((entry) => (
-                              <li key={entry}>
+                              <li key={entry.label}>
                                 <Link
                                   className={styles.megaLink}
-                                  to="/products"
-                                  state={
-                                    listingMegaCategory[entry]
-                                      ? { category: listingMegaCategory[entry] }
-                                      : undefined
-                                  }
+                                  to={entry.href || categoryPath(entry.category)}
                                   onClick={() => setMegaOpen(false)}
                                 >
-                                  {entry}
+                                  {entry.label}
                                 </Link>
                               </li>
                             ))}
@@ -151,18 +146,18 @@ export default function Header() {
                           Not sure where to start?
                         </p>
                         <p className={styles.megaFeatureText}>
-                          Preview your logo on popular products before you
-                          decide.
+                          Tell us the quantity, date and budget. We&rsquo;ll
+                          suggest the right products.
                         </p>
                         <Button
                           as={Link}
-                          to="/products"
+                          to={QUOTE_LINK}
                           variant="accent"
                           size="sm"
                           trailingIcon="arrowRight"
                           onClick={() => setMegaOpen(false)}
                         >
-                          Try Your Logo
+                          Get a Bulk Quote
                         </Button>
                       </div>
                     </div>
@@ -193,6 +188,10 @@ export default function Header() {
               onChange={(event) => setSearchQuery(event.target.value)}
             />
           </form>
+
+          <Button as={Link} to={QUOTE_LINK} size="sm" className={styles.quoteCta}>
+            Get a Quote
+          </Button>
 
           <button
             type="button"
@@ -234,13 +233,13 @@ export default function Header() {
           </ul>
           <Button
             as={Link}
-            to={{ pathname: "/", hash: "#request-quote" }}
+            to={QUOTE_LINK}
             variant="primary"
             size="md"
             fullWidth
             onClick={() => setMobileOpen(false)}
           >
-            Request a Quote
+            Get a Quote
           </Button>
         </div>
       </div>

@@ -7,6 +7,7 @@
 const prisma = require("../../lib/prisma");
 const ApiError = require("../../utils/ApiError");
 const storage = require("../storage/solutionAssets");
+const { prepareCatalogUpload } = require("../imageOptimizer");
 const { validateUploadedProductImage } = require("../productAssetValidation");
 
 async function assertSolutionExists(solutionId) {
@@ -22,8 +23,11 @@ async function setSolutionImage(solutionId, file, meta = {}) {
   const result = validateUploadedProductImage(file);
   if (!result.ok) throw ApiError.badRequest(result.message);
 
-  const key = storage.generateSolutionAssetKey(solutionId, file.originalname);
-  await storage.putObject({ buffer: file.buffer, contentType: result.mimeType, key });
+  const image = await prepareCatalogUpload(file, result.mimeType).catch(() => {
+    throw ApiError.badRequest("This image could not be read. Please export it again and retry.");
+  });
+  const key = storage.generateSolutionAssetKey(solutionId, image.fileName);
+  await storage.putObject({ buffer: image.buffer, contentType: image.contentType, key });
   const url = storage.buildPublicUrl(key);
 
   const updated = await prisma.solution.update({

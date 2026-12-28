@@ -1,0 +1,828 @@
+{
+  "site": {
+    "name": "PrimeLinor",
+    "legalName": "PrimeLinor Bulk",
+    "url": "https://primelinorbulk.com",
+    "defaultImage": "/og-default.jpg",
+    "phone": "+919599122214",
+    "email": "primelinor@gmail.com",
+    "address": {
+      "streetAddress": "D-128, 2nd Floor, Sector 10",
+      "addressLocality": "Noida",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "201301",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.instagram.com/primelinor.bulk",
+      "https://youtube.com/@primelinor-bulk"
+    ]
+  },
+  "pages": {
+    "/": {
+      "title": "Custom T-Shirt Printing & Bulk Orders in India | PrimeLinor",
+      "description": "Custom T-shirts, uniforms and corporate gifts in bulk, printed or embroidered with your logo. Based in Noida, supplying across India. Get a quote."
+    },
+    "/products": {
+      "title": "Custom Printed Products for Bulk Orders | PrimeLinor",
+      "description": "Browse custom T-shirts, polos, hoodies, bags, bottles, notebooks and gift kits for bulk orders. Compare fabrics, minimums and prices, then get a quote."
+    },
+    "/solutions": {
+      "title": "Custom Merchandise for Teams, Events & Schools | PrimeLinor",
+      "description": "Custom apparel and merchandise for corporate teams, startups, restaurants, schools, sports clubs and events. Find the right products for your team."
+    },
+    "/corporate-gifting": {
+      "title": "Corporate Gifts & Employee Welcome Kits in Bulk | PrimeLinor",
+      "description": "Corporate gifts in bulk with your logo: employee welcome kits, festival gift boxes and client gifts. Build a kit around your budget and get a quote."
+    },
+    "/about": {
+      "title": "About PrimeLinor: Custom Printing Company in Noida",
+      "description": "PrimeLinor is a Noida-based supplier of custom apparel, uniforms, corporate gifts and promotional products for businesses across India."
+    },
+    "/contact": {
+      "title": "Contact PrimeLinor in Noida: Bulk Order Enquiries",
+      "description": "Call or WhatsApp +91 9599122214, or send your requirement for custom T-shirts, uniforms and corporate gifts. Visit us in Sector 10, Noida."
+    },
+    "/privacy-policy": {
+      "title": "Privacy Policy | PrimeLinor Bulk",
+      "description": "How PrimeLinor Bulk collects, uses and protects your information."
+    },
+    "/terms": {
+      "title": "Terms & Conditions | PrimeLinor Bulk",
+      "description": "Terms for enquiries, quotations and orders placed with PrimeLinor Bulk."
+    },
+    "/shipping-policy": {
+      "title": "Shipping & Delivery Policy | PrimeLinor Bulk",
+      "description": "How PrimeLinor Bulk handles delivery timelines, shipping charges and transit damage for bulk and customised orders."
+    },
+    "/return-replacement-policy": {
+      "title": "Return & Replacement Policy | PrimeLinor Bulk",
+      "description": "When PrimeLinor Bulk replaces or accepts returns on bulk and customised orders."
+    }
+  },
+  "homeFaqs": [
+    {
+      "q": "What is the minimum order quantity?",
+      "a": "It depends on the product. Every product shows its own minimum, and many T-shirts start at 50 pieces."
+    },
+    {
+      "q": "How do I get a price?",
+      "a": "Some products show prices by quantity. For the rest, send the product, quantity and your logo, and we'll share a quote."
+    },
+    {
+      "q": "Which printing method will you use?",
+      "a": "We recommend one based on your artwork, fabric and quantity. You don't need to choose it yourself."
+    },
+    {
+      "q": "Can I see a sample first?",
+      "a": "Yes, ask us about a sample when you enquire. We'll confirm what is available for that product."
+    },
+    {
+      "q": "Do you deliver across India?",
+      "a": "Yes. We're based in Noida and supply businesses across India. Delivery cost and dates are confirmed in your quote."
+    }
+  ],
+  "categories": [
+    {
+      "slug": "apparel",
+      "path": "/custom-apparel",
+      "label": "Custom Apparel",
+      "title": "Custom Apparel & Uniforms in Bulk | PrimeLinor",
+      "description": "Custom T-shirts, polos, hoodies, uniforms and aprons in bulk, printed or embroidered with your logo. Compare fabrics and minimums, then get a quote.",
+      "h1": "Custom Apparel in Bulk",
+      "intro": "T-shirts, polos, hoodies, uniforms and aprons with your logo, for teams, events and staff.",
+      "guide": [
+        {
+          "heading": "Start with how it will be worn",
+          "body": "Daily staff wear needs a sturdier fabric and a collar that holds its shape. A one-day event needs something comfortable and economical. Tell us the use and we can suggest a fabric to match."
+        },
+        {
+          "heading": "Plan sizes early",
+          "body": "You don't need a final size list to ask for a quote. Share the total quantity first, then confirm the size-wise split before production."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I mix sizes in one order?",
+          "a": "Yes. Share your total quantity for the quote, and confirm the size-wise split before the order is finalised."
+        },
+        {
+          "q": "Can I order different garments together?",
+          "a": "Yes. List everything you need in one enquiry, for example polos for staff and T-shirts for an event, and we will quote them together."
+        }
+      ],
+      "related": [
+        "tshirts",
+        "polo",
+        "uniforms",
+        "hoodies"
+      ]
+    },
+    {
+      "slug": "tshirts",
+      "path": "/custom-t-shirts",
+      "label": "Custom T-Shirts",
+      "title": "Custom T-Shirts in Bulk with Logo Printing | PrimeLinor",
+      "description": "Order custom printed T-shirts in bulk: cotton, bio-wash, dry-fit and oversized styles for teams, colleges and events. See minimums and get a quote.",
+      "h1": "Custom T-Shirts in Bulk",
+      "intro": "Round neck, oversized, dry-fit and kids' T-shirts, printed with your logo or design for teams, colleges, events and campaigns.",
+      "guide": [
+        {
+          "heading": "Cotton or polyester?",
+          "body": "Cotton is soft and breathable, and suits everyday wear, college batches and corporate events. Dry-fit polyester is light and dries quickly, so it suits sports days, marathons and outdoor teams."
+        },
+        {
+          "heading": "What GSM means",
+          "body": "GSM is the weight of the fabric. Around 160 to 180 GSM is a comfortable everyday T-shirt. Around 220 to 240 GSM feels thicker and more structured, and is common for oversized styles."
+        },
+        {
+          "heading": "What bio-wash does",
+          "body": "Bio-washed cotton is treated to remove loose surface fibres. It feels smoother and is less likely to form small fabric balls after washing."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What is the minimum order for custom T-shirts?",
+          "a": "Each T-shirt has its own minimum, shown as MOQ on the product. If you need fewer pieces, ask us and we will tell you what is possible."
+        },
+        {
+          "q": "Which T-shirt is best for a company event?",
+          "a": "A 180 GSM cotton round neck is a safe choice for most events. Choose dry-fit if people will be running, playing or outdoors for long."
+        },
+        {
+          "q": "Can you print on the front, back and sleeve?",
+          "a": "Yes. Tell us each position when you ask for a quote, because the number of print positions affects the price."
+        }
+      ],
+      "related": [
+        "polo",
+        "hoodies",
+        "caps",
+        "uniforms"
+      ]
+    },
+    {
+      "slug": "polo",
+      "path": "/custom-polo-t-shirts",
+      "label": "Custom Polo T-Shirts",
+      "title": "Custom Polo T-Shirts in Bulk for Companies | PrimeLinor",
+      "description": "Corporate polo T-shirts in bulk with logo embroidery or printing. Compare matty, tipped and cotton polos by GSM and minimum order, then get a quote.",
+      "h1": "Custom Polo T-Shirts in Bulk",
+      "intro": "Collared T-shirts for staff, sales teams and corporate events, finished with your embroidered or printed logo.",
+      "guide": [
+        {
+          "heading": "Matty or plain cotton?",
+          "body": "Matty is a textured knit, usually cotton with polyester. It holds its shape well and is a popular choice for daily uniforms. Cotton polos feel softer and suit offices and events."
+        },
+        {
+          "heading": "Embroidery or print?",
+          "body": "Embroidery gives a small chest logo a premium, long-lasting finish. Printing is better for large artwork, fine detail or many colours."
+        },
+        {
+          "heading": "What tipping means",
+          "body": "Tipped polos have contrast lines on the collar and cuffs. It is a simple way to bring a brand colour into the uniform."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Are polo T-shirts better than round necks for staff?",
+          "a": "Polos look more formal and are usually preferred for customer-facing staff. Round necks cost less and work well for events and giveaways."
+        },
+        {
+          "q": "Where should the logo go on a polo?",
+          "a": "The left chest is the usual position. You can also add a sleeve logo or a larger print on the back."
+        }
+      ],
+      "related": [
+        "uniforms",
+        "tshirts",
+        "caps",
+        "apparel"
+      ]
+    },
+    {
+      "slug": "hoodies",
+      "path": "/custom-hoodies-sweatshirts",
+      "label": "Custom Hoodies & Sweatshirts",
+      "title": "Custom Hoodies & Sweatshirts in Bulk | PrimeLinor",
+      "description": "Custom pullover hoodies, zipper hoodies and sweatshirts in bulk with your logo, for startups, colleges and winter events. Get a quote.",
+      "h1": "Custom Hoodies & Sweatshirts in Bulk",
+      "intro": "Pullover hoodies, zip hoodies and fleece sweatshirts for college batches, startup teams and winter gifting.",
+      "guide": [
+        {
+          "heading": "Pullover, zipper or sweatshirt?",
+          "body": "Pullovers give you an unbroken front for a large print. Zip hoodies are easier to layer, and suit a small chest logo with a back print. Sweatshirts look neater under a jacket."
+        },
+        {
+          "heading": "Order before winter",
+          "body": "Warm clothing demand rises sharply before winter. Ordering early gives you more choice of colours and sizes."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which hoodie works best for a large front print?",
+          "a": "A pullover, because there is no zip running through the design."
+        },
+        {
+          "q": "What fabric are the hoodies made from?",
+          "a": "The fabric and GSM are listed on each product. Most of our hoodies and sweatshirts are cotton fleece."
+        }
+      ],
+      "related": [
+        "tshirts",
+        "caps",
+        "apparel"
+      ]
+    },
+    {
+      "slug": "uniforms",
+      "path": "/corporate-uniforms",
+      "label": "Staff & School Uniforms",
+      "title": "Corporate & Staff Uniforms in Bulk | PrimeLinor",
+      "description": "Staff, school and corporate uniform T-shirts in bulk with your logo. Collared styles in durable fabrics for daily wear. Get a quote.",
+      "h1": "Corporate & Staff Uniforms in Bulk",
+      "intro": "Uniform T-shirts and polos for offices, shops, restaurants, schools and field teams.",
+      "guide": [
+        {
+          "heading": "Choose for daily washing",
+          "body": "Uniforms are washed often. Cotton-polyester blends usually hold colour and shape better than pure cotton, and dry faster."
+        },
+        {
+          "heading": "Keep reordering simple",
+          "body": "Save the product code, colour and logo position from your first order. New joiners can then be matched to the same uniform."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I reorder the same uniform later?",
+          "a": "Yes. Quote the product code from your earlier order. We will confirm fabric and colour availability before production."
+        },
+        {
+          "q": "How many sets does each person need?",
+          "a": "For daily wear, many businesses plan two or three per person so there is always a clean one."
+        }
+      ],
+      "related": [
+        "polo",
+        "tshirts",
+        "caps",
+        "apparel"
+      ]
+    },
+    {
+      "slug": "caps",
+      "path": "/custom-caps",
+      "label": "Custom Caps",
+      "title": "Custom Caps in Bulk with Your Logo | PrimeLinor",
+      "description": "Custom cotton twill caps in bulk with an embroidered or printed logo, for events, staff uniforms and promotions. See minimums and get a quote.",
+      "h1": "Custom Caps in Bulk",
+      "intro": "Branded caps for staff, sports days, outdoor events and giveaways.",
+      "guide": [
+        {
+          "heading": "Design for a small space",
+          "body": "The front panel is narrow and curved. A bold symbol or short name reads better than a detailed logo with a tagline."
+        },
+        {
+          "heading": "Embroidery suits caps",
+          "body": "Raised stitching looks sharp on structured cotton twill and lasts well. Ask about print if your logo has gradients or very fine lines."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I put a logo on the side or back?",
+          "a": "Often, yes. Tell us the positions you want and we will confirm what suits that cap."
+        },
+        {
+          "q": "Do caps come in different sizes?",
+          "a": "Most promotional caps are one size with an adjustable strap."
+        }
+      ],
+      "related": [
+        "tshirts",
+        "polo",
+        "promotional"
+      ]
+    },
+    {
+      "slug": "bags",
+      "path": "/custom-bags-backpacks",
+      "label": "Custom Bags & Backpacks",
+      "title": "Custom Bags & Backpacks in Bulk | PrimeLinor",
+      "description": "Custom laptop backpacks and bags in bulk with your company logo, for employee kits, conferences and client gifts. Get a quote.",
+      "h1": "Custom Bags & Backpacks in Bulk",
+      "intro": "Laptop backpacks, canvas bags and carry bags branded for employees, delegates and clients.",
+      "guide": [
+        {
+          "heading": "Match the bag to the job",
+          "body": "Choose a laptop backpack for something employees will use every day. Choose a light canvas bag for conferences and exhibitions."
+        },
+        {
+          "heading": "Leave room for the logo",
+          "body": "A flat front panel without pockets or seams gives the cleanest result."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will a laptop fit?",
+          "a": "Laptop sizes vary, so tell us the screen size you need and we will confirm the right bag."
+        },
+        {
+          "q": "Can the bag be part of a kit?",
+          "a": "Yes. A backpack is a popular base for a welcome kit with a bottle, notebook and pen."
+        }
+      ],
+      "related": [
+        "tote-bags",
+        "kits",
+        "bottles"
+      ]
+    },
+    {
+      "slug": "tote-bags",
+      "path": "/custom-tote-bags",
+      "label": "Custom Tote Bags",
+      "title": "Custom Tote Bags in Bulk with Logo Printing | PrimeLinor",
+      "description": "Custom printed cotton and canvas tote bags in bulk for events, retail and promotions. Reusable bags with your logo. Get a quote.",
+      "h1": "Custom Tote Bags in Bulk",
+      "intro": "Reusable cotton and canvas totes printed with your logo, for events, stores and campaigns.",
+      "guide": [
+        {
+          "heading": "Cotton or canvas?",
+          "body": "Cotton totes are light and economical for giveaways. Canvas is thicker and stands up better to books, groceries and daily use."
+        },
+        {
+          "heading": "Make people want to carry it",
+          "body": "A tote with a good design gets used again and again. Consider an illustration or a short line, with a smaller logo."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I print on both sides?",
+          "a": "Yes. Ask for both sides in your enquiry so it is included in the quote."
+        },
+        {
+          "q": "How many colours can I print?",
+          "a": "It depends on the printing method and quantity. Send your artwork and we will suggest the most suitable option."
+        }
+      ],
+      "related": [
+        "bags",
+        "promotional",
+        "kits"
+      ]
+    },
+    {
+      "slug": "bottles",
+      "path": "/custom-water-bottles",
+      "label": "Custom Water Bottles",
+      "title": "Custom Water Bottles in Bulk with Logo | PrimeLinor",
+      "description": "Custom stainless steel and insulated water bottles in bulk with your company logo, for employees, events and gifting. Get a quote.",
+      "h1": "Custom Water Bottles in Bulk",
+      "intro": "Steel and vacuum-insulated bottles with your logo, for desks, events and welcome kits.",
+      "guide": [
+        {
+          "heading": "Single wall or insulated?",
+          "body": "A single-wall steel bottle is lighter and costs less. A vacuum-insulated bottle keeps drinks hot or cold for longer and feels more like a gift."
+        },
+        {
+          "heading": "Keep the logo simple",
+          "body": "Bottles are curved, so a compact one-colour logo usually looks best."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I add individual names?",
+          "a": "Tell us in your enquiry. We will confirm whether it is possible for the bottle and quantity you choose."
+        },
+        {
+          "q": "Are bottles suitable for welcome kits?",
+          "a": "Yes. They pair well with a notebook, pen and backpack."
+        }
+      ],
+      "related": [
+        "tumblers",
+        "mugs",
+        "kits"
+      ]
+    },
+    {
+      "slug": "tumblers",
+      "path": "/custom-tumblers-sippers",
+      "label": "Custom Tumblers & Sippers",
+      "title": "Custom Tumblers & Sippers in Bulk | PrimeLinor",
+      "description": "Custom tumblers and sippers in bulk with your logo, for office teams, events and corporate gifts. See minimums and get a quote.",
+      "h1": "Custom Tumblers & Sippers in Bulk",
+      "intro": "Travel-friendly tumblers and sippers branded for teams, clients and events.",
+      "guide": [
+        {
+          "heading": "Tumbler or bottle?",
+          "body": "A tumbler suits coffee and desk use. A bottle with a screw cap is safer inside a bag."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you print a full-colour logo on a tumbler?",
+          "a": "It depends on the surface and finish. Send us your logo and we will recommend a suitable method."
+        }
+      ],
+      "related": [
+        "bottles",
+        "mugs",
+        "kits"
+      ]
+    },
+    {
+      "slug": "mugs",
+      "path": "/custom-mugs",
+      "label": "Custom Mugs",
+      "title": "Custom Printed Mugs in Bulk | PrimeLinor",
+      "description": "Custom printed ceramic mugs in bulk with your logo or artwork, for offices, events and client gifts. See minimums and get a quote.",
+      "h1": "Custom Printed Mugs in Bulk",
+      "intro": "Ceramic mugs with your logo, artwork or message, for offices, launches and gifting.",
+      "guide": [
+        {
+          "heading": "Use the whole surface",
+          "body": "A mug has room for more than a logo. A wraparound pattern, team illustration or short message makes it more personal."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Are the mugs packed individually?",
+          "a": "Packaging depends on the order. Ask for individual boxes in your enquiry if the mugs are gifts."
+        },
+        {
+          "q": "Can I use a photo?",
+          "a": "Yes, if it is sharp and large enough. Send the original file rather than a screenshot."
+        }
+      ],
+      "related": [
+        "tumblers",
+        "bottles",
+        "kits"
+      ]
+    },
+    {
+      "slug": "pens",
+      "path": "/custom-pens",
+      "label": "Custom Pens",
+      "title": "Custom Pens in Bulk with Company Logo | PrimeLinor",
+      "description": "Custom metal and plastic pens in bulk with your company logo, for events, offices and corporate gifts. See minimums and get a quote.",
+      "h1": "Custom Pens in Bulk",
+      "intro": "Metal and plastic pens with your logo, for conferences, front desks and gift sets.",
+      "guide": [
+        {
+          "heading": "Metal or plastic?",
+          "body": "Plastic pens are economical for large giveaways. Metal pens feel more substantial and suit clients, awards and executive gift sets."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How much text fits on a pen?",
+          "a": "Very little. A company name with a website or phone number is usually the limit."
+        },
+        {
+          "q": "Can pens be paired with notebooks?",
+          "a": "Yes. A pen and notebook set is a simple, useful corporate gift."
+        }
+      ],
+      "related": [
+        "notebooks",
+        "promotional",
+        "kits"
+      ]
+    },
+    {
+      "slug": "notebooks",
+      "path": "/custom-notebooks-diaries",
+      "label": "Custom Notebooks & Diaries",
+      "title": "Custom Notebooks & Diaries in Bulk | PrimeLinor",
+      "description": "Custom notebooks and diaries in bulk with your company logo, for employees, conferences and New Year gifting. Get a quote.",
+      "h1": "Custom Notebooks & Diaries in Bulk",
+      "intro": "Hardbound and leather-finish notebooks branded for teams, delegates and clients.",
+      "guide": [
+        {
+          "heading": "Order New Year diaries early",
+          "body": "Diary demand peaks towards the end of the year. Confirm your quantity and artwork early to avoid a rush."
+        },
+        {
+          "heading": "Understated covers get used",
+          "body": "A small logo on the cover often feels more premium than a large print."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can the inside pages be customised?",
+          "a": "Ask us with your quantity. Custom pages usually need a larger order than a branded cover."
+        },
+        {
+          "q": "What size are the notebooks?",
+          "a": "The size is listed on each product. A5 is the most common for office use."
+        }
+      ],
+      "related": [
+        "pens",
+        "calendars",
+        "kits"
+      ]
+    },
+    {
+      "slug": "visiting-cards",
+      "path": "/visiting-cards",
+      "label": "Visiting Cards",
+      "title": "Visiting Cards Printing in Bulk | PrimeLinor",
+      "description": "Premium printed visiting cards for businesses and teams. Share your design and quantity to get a quote.",
+      "h1": "Visiting Card Printing",
+      "intro": "Professionally printed visiting cards for individuals, sales teams and whole companies.",
+      "guide": [
+        {
+          "heading": "Before you print",
+          "body": "Check every phone number, email and spelling. Keep important text away from the edge so it isn't trimmed."
+        },
+        {
+          "heading": "What the paper weight means",
+          "body": "A higher GSM means a thicker, stiffer card. The GSM is listed on the product."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I order cards for several employees?",
+          "a": "Yes. Send the names and details in one sheet and we will quote the full set together."
+        },
+        {
+          "q": "What file should I send?",
+          "a": "A high-resolution PDF or original design file is best. Tell us if you only have a logo."
+        }
+      ],
+      "related": [
+        "notebooks",
+        "pens",
+        "promotional"
+      ]
+    },
+    {
+      "slug": "calendars",
+      "path": "/custom-calendars",
+      "label": "Custom Calendars",
+      "title": "Custom Table Calendars in Bulk | PrimeLinor",
+      "description": "Custom table calendars in bulk with your branding, for clients, dealers and employees. Share your quantity and get a quote.",
+      "h1": "Custom Table Calendars in Bulk",
+      "intro": "Branded desk calendars that keep your business visible all year.",
+      "guide": [
+        {
+          "heading": "Plan before the new year",
+          "body": "Calendars are only useful if they arrive on time. Finalise photos, holidays and artwork well before December."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I use my own photos on each month?",
+          "a": "Yes. Send high-resolution images, one for each page you want to customise."
+        },
+        {
+          "q": "Can regional holidays be added?",
+          "a": "Yes. Share the list of dates you want marked, and check them carefully at the proof stage."
+        }
+      ],
+      "related": [
+        "notebooks",
+        "pens",
+        "kits"
+      ]
+    },
+    {
+      "slug": "kits",
+      "path": "/corporate-gift-kits",
+      "label": "Corporate Gift Kits",
+      "title": "Corporate Gift Kits & Welcome Kits in Bulk | PrimeLinor",
+      "description": "Employee welcome kits, conference kits and festival gift boxes in bulk with your branding. Choose the items and get a quote.",
+      "h1": "Corporate Gift Kits in Bulk",
+      "intro": "Welcome kits, conference kits and festival boxes, put together around your team and budget.",
+      "guide": [
+        {
+          "heading": "Start with the budget per person",
+          "body": "Tell us the budget and the number of people. It is the quickest way to decide which items belong in the kit."
+        },
+        {
+          "heading": "Choose fewer, better items",
+          "body": "Three things people use every day beat six that stay in a drawer. A bottle, notebook and backpack make a strong base."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I choose what goes in the kit?",
+          "a": "Yes. Pick from apparel, drinkware, stationery and bags, or use the kit builder on our corporate gifting page."
+        },
+        {
+          "q": "Can kits be sent to different cities?",
+          "a": "Tell us the cities and quantities in your enquiry and we will confirm the options and cost."
+        }
+      ],
+      "related": [
+        "bottles",
+        "notebooks",
+        "bags",
+        "promotional"
+      ]
+    },
+    {
+      "slug": "promotional",
+      "path": "/promotional-products",
+      "label": "Promotional Products",
+      "title": "Promotional Products in Bulk with Logo | PrimeLinor",
+      "description": "Promotional products in bulk with your logo: pens, bags, drinkware, caps and kits for campaigns, exhibitions and events. Get a quote.",
+      "h1": "Promotional Products in Bulk",
+      "intro": "Useful branded products for campaigns, exhibitions, dealer meets and giveaways.",
+      "guide": [
+        {
+          "heading": "Pick something people will keep",
+          "body": "A useful item is seen many times. Pens, totes and bottles work because people already need them."
+        },
+        {
+          "heading": "Work back from the event date",
+          "body": "Allow time for artwork approval, production and delivery. Share your event date in the first message."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What works for a small budget?",
+          "a": "Plastic pens and light tote bags are usually the most economical."
+        },
+        {
+          "q": "What should I give at an exhibition?",
+          "a": "Choose something light that visitors can carry easily, such as a tote, pen or notebook."
+        }
+      ],
+      "related": [
+        "pens",
+        "tote-bags",
+        "caps",
+        "kits"
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "noida",
+      "path": "/t-shirt-printing-noida",
+      "title": "T-Shirt Printing in Noida & Delhi NCR | PrimeLinor",
+      "description": "Custom T-shirt printing in Noida for companies, colleges and events across Delhi NCR. Visit us in Sector 10 or send your design for a bulk quote.",
+      "eyebrow": "Noida & Delhi NCR",
+      "h1": "T-Shirt Printing in Noida & Delhi NCR",
+      "intro": "PrimeLinor is based in Sector 10, Noida. We supply custom printed T-shirts, polos and uniforms to companies, colleges and event teams across Delhi NCR and the rest of India.",
+      "sections": [
+        {
+          "heading": "Visit or talk to us",
+          "body": "Our corporate office is at D-128, 2nd Floor, Sector 10, Noida, Uttar Pradesh 201301. Call or WhatsApp +91 9599122214 before visiting so the right person and samples are ready."
+        },
+        {
+          "heading": "What we print",
+          "items": [
+            "T-shirts for college batches, fests and company events",
+            "Polo T-shirts and uniforms for office, retail and restaurant staff",
+            "Hoodies and sweatshirts for winter",
+            "Caps, tote bags and gift kits to go with them"
+          ]
+        },
+        {
+          "heading": "How ordering works",
+          "items": [
+            "Send your design, quantity and date",
+            "We suggest a fabric and printing method, and share a quote",
+            "You approve the artwork and final price",
+            "We produce and dispatch the order"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I see the fabric before ordering?",
+          "a": "Yes. Contact us to arrange a visit or ask about a sample."
+        },
+        {
+          "q": "Do you deliver outside Noida?",
+          "a": "Yes. We supply across India, including Delhi, Gurugram, Ghaziabad, Greater Noida and Faridabad. Delivery cost is confirmed in your quote."
+        },
+        {
+          "q": "How long does an order take?",
+          "a": "It depends on the product and quantity. An estimated dispatch time is shown on each product, and the final date is confirmed with your order."
+        }
+      ],
+      "productCategory": "tshirts",
+      "links": [
+        "tshirts",
+        "polo",
+        "uniforms",
+        "hoodies"
+      ],
+      "localBusiness": true
+    },
+    {
+      "id": "printing-methods",
+      "path": "/printing-methods",
+      "title": "T-Shirt Printing Methods Compared | PrimeLinor",
+      "description": "Screen printing, DTF, sublimation and embroidery explained in simple terms: what each is good for, and which one suits your order.",
+      "eyebrow": "Guide",
+      "h1": "Which Printing Method Is Right for Your Order?",
+      "intro": "You don't have to choose a method yourself. Send us your artwork and we'll recommend one. This guide explains the reasoning.",
+      "sections": [
+        {
+          "heading": "Screen printing",
+          "body": "Ink is pushed through a separate stencil for each colour. The setup takes time, so it works best for larger quantities with a few solid colours. It gives strong, long-lasting colour."
+        },
+        {
+          "heading": "DTF (direct to film)",
+          "body": "The design is printed on a film and heat-pressed onto the fabric. It handles many colours, gradients and fine detail, and works on both cotton and polyester. It is a good fit for smaller runs."
+        },
+        {
+          "heading": "Sublimation",
+          "body": "The dye becomes part of the fabric, so you can't feel the print. It needs light-coloured polyester, which makes it ideal for sports jerseys and all-over designs. It isn't suitable for cotton."
+        },
+        {
+          "heading": "Embroidery",
+          "body": "The logo is stitched in thread. It looks premium on polos, caps and jackets, and lasts very well. Tiny text and gradients don't stitch cleanly."
+        },
+        {
+          "heading": "Quick guide",
+          "items": [
+            "Large order, one to three solid colours: screen printing",
+            "Small order or a detailed, colourful design: DTF",
+            "Polyester jerseys or all-over patterns: sublimation",
+            "Chest logo on polos or caps: embroidery"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which method lasts longest?",
+          "a": "Embroidery and sublimation generally last longest. Good screen prints also hold up very well. Washing inside out in cold water helps every type."
+        },
+        {
+          "q": "Does the method change the price?",
+          "a": "Yes. Quantity, number of colours, print size and number of positions all affect it. Your quote will be based on your actual artwork."
+        }
+      ],
+      "productCategory": null,
+      "links": [
+        "tshirts",
+        "polo",
+        "caps",
+        "uniforms"
+      ],
+      "localBusiness": false
+    },
+    {
+      "id": "artwork",
+      "path": "/artwork-guidelines",
+      "title": "Artwork Guidelines for Custom Printing | PrimeLinor",
+      "description": "How to prepare your logo or design for printing: best file types, resolution, colours and print positions. Send what you have and we'll check it.",
+      "eyebrow": "Guide",
+      "h1": "Artwork Guidelines",
+      "intro": "A good file gives you a sharper print and a faster quote. If you only have a small image, send it anyway and we'll tell you if it will work.",
+      "sections": [
+        {
+          "heading": "Best file types",
+          "items": [
+            "Vector files are ideal, because they stay sharp at any size",
+            "PNG with a transparent background works well if it is large",
+            "JPG is fine for photos, but it can't have a transparent background",
+            "The upload tool on this website accepts PNG, JPG and SVG files up to 10 MB"
+          ]
+        },
+        {
+          "heading": "Size and quality",
+          "body": "Aim for 300 DPI at the size it will be printed. As an example, a 10 inch wide print needs an image about 3,000 pixels wide. Logos copied from a website or WhatsApp are usually too small."
+        },
+        {
+          "heading": "Colours",
+          "body": "Screens and fabric show colour differently. If your brand has Pantone colours, share the codes so we can match as closely as possible."
+        },
+        {
+          "heading": "Before you approve",
+          "items": [
+            "Check spelling, phone numbers and dates",
+            "Confirm the print position and size",
+            "Make sure you have the right to use every logo and image"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "I don't have a vector logo. Can I still order?",
+          "a": "Yes. Send the best version you have and we'll tell you whether it can be printed cleanly."
+        },
+        {
+          "q": "Will I see a preview?",
+          "a": "Artwork and placement are confirmed with you before production."
+        }
+      ],
+      "productCategory": null,
+      "links": [
+        "tshirts",
+        "polo",
+        "tote-bags",
+        "mugs"
+      ],
+      "localBusiness": false
+    }
+  ]
+}

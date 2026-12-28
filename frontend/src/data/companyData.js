@@ -10,8 +10,8 @@
 
 export const aboutHero = {
   eyebrow: "About PrimeLinor",
-  title: "Custom Products, Made Simpler for Businesses",
-  copy: "PrimeLinor helps businesses source, customize and order branded apparel, gifting and promotional products with flexible quantities and expert support.",
+  title: "Custom Printing for Businesses, Based in Noida",
+  copy: "PrimeLinor supplies custom T-shirts, uniforms, corporate gifts and promotional products to businesses across India. You get clear minimums and one point of contact.",
   primaryCtaLabel: "Explore Products",
   primaryCtaTo: "/products",
   secondaryCtaLabel: "Request a Quote",
@@ -24,7 +24,8 @@ export const whatWeCreate = [
     description: "T-shirts, polos, hoodies, uniforms and caps, branded with your logo.",
     art: "polo",
     color: "#22304a",
-    to: "/products",
+    category: "apparel",
+    to: "/custom-apparel",
   },
   {
     id: "corporate-gifting",
@@ -32,6 +33,7 @@ export const whatWeCreate = [
     description: "Curated kits and collections for teams, clients and festivals.",
     art: "giftbox",
     color: "#5c2733",
+    category: "gifting",
     to: "/corporate-gifting",
   },
   {
@@ -40,7 +42,8 @@ export const whatWeCreate = [
     description: "Bottles, bags, pens and notebooks that keep your brand visible.",
     art: "pen",
     color: "#22304a",
-    to: "/products",
+    category: "promotional",
+    to: "/promotional-products",
   },
   {
     id: "employee-event-kits",
@@ -48,15 +51,16 @@ export const whatWeCreate = [
     description: "Welcome kits, onboarding sets and attendee merchandise.",
     art: "kit",
     color: "#3c4a63",
-    to: "/solutions/employee-gifting",
+    category: "kits",
+    to: "/corporate-gift-kits",
   },
 ];
 
 export const valuePoints = [
   { title: "Flexible Quantities", description: "Product-level minimums instead of one fixed order size." },
   { title: "Product-Level MOQs", description: "Each product carries its own minimum, not a blanket rule." },
-  { title: "Custom Branding", description: "Your logo, placed and previewed before you commit." },
-  { title: "Logo Preview", description: "See your branding on the product before requesting a quote." },
+  { title: "Custom Branding", description: "Your logo, printed or embroidered in the position you choose." },
+  { title: "Artwork Approval", description: "You confirm artwork and placement before production." },
   { title: "PAN India Supply", description: "Delivered wherever your teams or events are." },
   { title: "Dedicated Support", description: "A point of contact from enquiry through to delivery." },
 ];
@@ -64,7 +68,7 @@ export const valuePoints = [
 export const howPrimeLinorWorks = [
   { title: "Explore products", description: "Browse apparel, gifting and promotional products." },
   { title: "Choose your requirement", description: "Pick products, colours and quantities." },
-  { title: "Preview your branding", description: "See your logo before you commit." },
+  { title: "Share your logo", description: "Send your artwork and preferred print position." },
   { title: "Request a quote", description: "Share your requirement with our team." },
   { title: "Confirm and produce", description: "We confirm details and get to work." },
 ];
@@ -80,7 +84,7 @@ export const qualityStatements = [
 
 export const contactHero = {
   eyebrow: "Contact",
-  title: "Let's Talk About What You Need",
+  title: "Contact PrimeLinor",
   copy: "Tell us what you're looking for and the PrimeLinor team can help you choose the right products, quantities and customization approach.",
 };
 

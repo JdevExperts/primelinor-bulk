@@ -41,6 +41,7 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.2.0",
     "pdfkit": "^0.20.1",
+    "sharp": "^0.35.6",
     "zod": "^4.3.6"
   },
   "devDependencies": {

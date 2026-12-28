@@ -52,14 +52,14 @@ export default function CategoryGrid() {
       <SectionHeader
         titleId="categories-title"
         eyebrow="Shop by category"
-        title="Everything your brand can be printed on"
-        description="Apparel, drinkware, stationery, bags and gifting — all customizable with your logo."
+        title="What would you like to print on?"
+        description="Clothing, bags, drinkware, stationery and gifts with your logo."
         action={
           // No dedicated categories page exists — /products lists (and
           // filters by) every real category already, so it's the correct
           // target rather than a route built just for this button.
           <Button as={Link} to="/products" variant="secondary" size="md" trailingIcon="arrowRight">
-            View all categories
+            View all products
           </Button>
         }
       />

@@ -1,0 +1,114 @@
+.guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-32);
+}
+
+.heading {
+  font-size: var(--text-h4);
+  color: var(--color-text-strong);
+  margin-bottom: var(--space-8);
+}
+
+.body {
+  color: var(--color-text);
+  line-height: var(--leading-body);
+  max-width: 68ch;
+}
+
+.links {
+  margin-top: var(--space-32);
+  color: var(--color-text-muted);
+}
+
+.links a,
+.related a {
+  color: var(--color-text-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faqs {
+  max-width: 860px;
+  border-top: 1px solid var(--color-border);
+}
+
+.faq {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.question {
+  padding: var(--space-16) 0;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-strong);
+  cursor: pointer;
+}
+
+.question:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.answer {
+  padding-bottom: var(--space-20);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  max-width: 72ch;
+}
+
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-20);
+  margin-top: var(--space-32);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Guide pages ---------- */
+.hero {
+  padding-block: var(--space-48);
+  background-color: var(--color-surface-tint);
+}
+
+.title {
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-text-strong);
+  max-width: 22ch;
+  margin-block: var(--space-12);
+}
+
+.lede {
+  font-size: var(--text-body-lg);
+  color: var(--color-text);
+  line-height: var(--leading-body);
+  max-width: 64ch;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+}
+
+.article {
+  display: grid;
+  gap: var(--space-32);
+  max-width: 760px;
+}
+
+.article ul {
+  display: grid;
+  gap: var(--space-8);
+  padding-left: var(--space-20);
+  list-style: disc;
+  line-height: var(--leading-body);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-20);
+}

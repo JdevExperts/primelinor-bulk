@@ -17,12 +17,9 @@ import { track } from "../analytics/track";
 import styles from "./SolutionDetail.module.css";
 
 function SolutionNotFound() {
-  useEffect(() => {
-    document.title = "Solution not found — PrimeLinor";
-  }, []);
-
   return (
     <main id="main" className={styles.missingPage}>
+      <Seo title="Solution not found | PrimeLinor" noindex />
       <div className={`container ${styles.missing}`}>
         <p className="eyebrow">Solutions</p>
         <h1 className={styles.missingTitle}>Solution not found</h1>
@@ -63,7 +60,7 @@ function SolutionDetailView({ solution }) {
   return (
     <main id="main">
       <Seo
-        title={`${solution.label} — PrimeLinor`}
+        title={`Custom Merchandise for ${solution.label} | PrimeLinor`}
         description={solution.hubDescription || solution.heroCopy}
         ogImage={solution.heroImage}
       />

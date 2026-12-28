@@ -80,7 +80,11 @@ function hasMeaningfulProductFilter(query) {
  * their existing (pre-rotation) ordering untouched.
  */
 function shouldUseRotatingOrder(query) {
-  return query.sort === "recommended" && !query.search && !hasMeaningfulProductFilter(query);
+  if (query.sort !== "recommended" || query.search) return false;
+  // `rotate` is the homepage shelf: one category, but still discovery, so it
+  // rotates. Category landing pages don't send it and keep Admin's order.
+  const { category, ...otherFilters } = query;
+  return !hasMeaningfulProductFilter(query.rotate ? otherFilters : query);
 }
 
 module.exports = {

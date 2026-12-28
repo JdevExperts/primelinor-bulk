@@ -27,7 +27,7 @@
  */
 export const giftingHero = {
   eyebrow: "Corporate Gifting",
-  title: "Corporate Gifting Made Personal",
+  title: "Corporate Gifts & Welcome Kits in Bulk",
   description:
     "Create branded employee kits, festival gifts, client gifts and event merchandise with flexible quantities and expert support.",
   imageSource: { kind: "category", slug: "promotional" },

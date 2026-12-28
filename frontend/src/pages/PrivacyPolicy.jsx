@@ -6,7 +6,6 @@ export default function PrivacyPolicy() {
     <LegalPageLayout
       title="Privacy Policy"
       lastUpdated="30 August 2026"
-      description="How PrimeLinor Bulk collects, uses, stores and shares information when you visit primelinorbulk.com, submit an enquiry or request a quotation."
     >
       <p>
         PrimeLinor Bulk (&ldquo;PrimeLinor&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;) respects

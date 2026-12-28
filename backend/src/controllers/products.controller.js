@@ -10,6 +10,8 @@ const {
   shouldUseRotatingOrder,
 } = require("../services/catalogRotation");
 
+const { inCategory } = require("../services/categoryFilter");
+
 const LIST_INCLUDE = {
   primaryCategory: { select: { id: true, slug: true, name: true, active: true } },
   categories: {
@@ -62,7 +64,7 @@ function buildWhere(query) {
   // Matches ANY category membership, not only the primary (Solutions Phase
   // 0 §H) — a dry-fit tee whose primary is T-Shirts but is also mapped to
   // Sports Teams & Clubs shows up when filtering by either category.
-  if (query.category) where.categories = { some: { category: { slug: query.category } } };
+  if (query.category) where.categories = { some: { category: inCategory(query.category) } };
   if (query.material) where.material = { equals: query.material, mode: "insensitive" };
   if (query.customizable !== undefined) where.customizable = query.customizable;
   if (query.color) where.colors = { some: { active: true, color: { slug: query.color } } };
@@ -164,7 +166,13 @@ exports.getProducts = asyncHandler(async (req, res) => {
   const all = await prisma.product.findMany({ where, include: LIST_INCLUDE });
   const priceFiltered = applyPriceRange(all, query);
   const rotationBucket = shouldUseRotatingOrder(query) ? currentRotationBucket() : null;
-  const sorted = sortProducts(priceFiltered, query.sort, query.category, rotationBucket);
+  const sorted = sortProducts(
+    priceFiltered,
+    query.sort,
+    // A rotating shelf ignores the category's fixed merchandising order.
+    rotationBucket == null ? query.category : null,
+    rotationBucket,
+  );
 
   const total = sorted.length;
   const start = (query.page - 1) * query.limit;

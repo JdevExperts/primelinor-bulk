@@ -7,6 +7,7 @@ import Button from "../components/ui/Button";
 import Seo from "../components/layout/Seo";
 import { contactChannels, contactHero } from "../data/companyData";
 import { businessConfig } from "../data/siteConfig";
+import { submitLead } from "../api/leads";
 import { track } from "../analytics/track";
 import styles from "./Contact.module.css";
 
@@ -16,10 +17,7 @@ export default function Contact() {
 
   return (
     <main id="main">
-      <Seo
-        title="Contact PrimeLinor"
-        description="Tell us what you need using the form and the PrimeLinor team will follow up directly — apparel, corporate gifts, promotional products and custom kits."
-      />
+      <Seo />
       <section className={styles.hero} aria-labelledby="contact-hero-title">
         <div className={`container ${styles.heroInner}`}>
           <p className="eyebrow">{contactHero.eyebrow}</p>
@@ -99,7 +97,20 @@ export default function Contact() {
         open={quoteOpen}
         onClose={() => setQuoteOpen(false)}
         product={{ name: "General Product Enquiry" }}
-        extraSummary={["Source: Contact page"]}
+        extraSummary={[]}
+        onSubmit={(contact) =>
+          submitLead({
+            contact: {
+              name: contact.name,
+              phone: contact.phone,
+              email: contact.email,
+              companyName: contact.company,
+            },
+            message: contact.notes?.trim() || "General enquiry from the Contact page.",
+            sourceType: "CONTACT",
+            sourceContext: { city: contact.city || undefined },
+          })
+        }
       />
       <WhatsAppDialog open={waOpen} onClose={() => setWaOpen(false)} />
     </main>
