@@ -1,5 +1,8 @@
 # Launch checklist
 
+**Launched on 28 December 2026** (steps 1 to 5 done). Still open: a real test enquiry, steps 6 and 7.
+The old version, database and Nginx config are in `~/primelinorbulk-backups` on the server.
+
 **Steps 2 and 3 are automated.** On the server, in the project folder:
 
 ```bash

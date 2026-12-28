@@ -30,9 +30,9 @@ Single source of truth for this work. Update it in the same change that complete
 - [x] 3.1 Server sends each page's title, description, preview image and readable content
 - [x] 3.2 Missing pages return a real 404
 - [x] 3.3 Structured data: business, product, breadcrumb, FAQ
-- [~] 3.4 One canonical domain (no www/admin copies): page tags done, redirect needs 6.2
+- [x] 3.4 One canonical domain: www redirects, admin is noindex
 - [x] 3.5 Default share image for WhatsApp and social previews
-- [~] 3.6 Nginx config written (`deploy/nginx-primelinorbulk.conf`), not yet tested on an Nginx server
+- [x] 3.6 Nginx config live (`deploy/nginx-primelinorbulk.conf`)
 - [!] 3.7 Optional: remove about 50 MB of prototype images in `frontend/public/images/products`. Visitors do not download them, so this does not affect speed
 - [x] 3.8 Smaller product images (WebP) for new uploads
 - [x] 3.9 Safe script to shrink existing product images
@@ -59,11 +59,11 @@ Single source of truth for this work. Update it in the same change that complete
 ## Phase 6: Launch and measure
 - [x] 6.1 Deployment checklist: `docs/LAUNCH.md`
 - [x] 6.1b `deployment.sh`: backup, build, deploy, checks and rollback
-- [!] 6.2 Deploy backend, frontend and Nginx changes
-- [!] 6.2b Shrink existing images (preview: 139 local images, 146 MB to 8 MB)
+- [x] 6.2 Deployed backend, frontend and Nginx on 28 December 2026
+- [!] 6.2b Shrink existing images (live preview: 316 of 351 images, 456 MB to 18 MB). Needs a yes from the owner
 - [!] 6.3 Google Search Console: verify domain, submit sitemap
 - [!] 6.4 Google Business Profile: address updated and checked. Still to do: map pin, printing category, photos, review requests, old Dial4Trade address
-- [ ] 6.5 Check the live site after deployment
+- [x] 6.5 Live site checked: 93 sitemap pages open, 404s, redirects, compression
 
 ## Product rotation
 - [x] R1 Products page: the page was re-sorting the rotated list, so visitors saw a fixed order. Fixed
